@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/content';
+---
+
+<Layout title={`Privacy policy | ${site.name}`} description="How data from the contact form is used.">
+  <Header />
+  <main class="mx-auto max-w-3xl space-y-4 px-6 py-16 text-slate-700">
+    <h1 class="text-4xl font-bold tracking-tight text-slate-900">Privacy policy</h1>
+    <p>
+      This website is run by {site.name}. Send questions about your data to {site.email}.
+    </p>
+    <h2 class="pt-4 text-2xl font-bold text-slate-900">What data we collect</h2>
+    <p>
+      Only what you type into the contact form: name, business name, email, phone and message. We use it only to answer your enquiry.
+    </p>
+    <h2 class="pt-4 text-2xl font-bold text-slate-900">How long we keep it</h2>
+    <p>[DATA RETENTION PERIOD]</p>
+    <h2 class="pt-4 text-2xl font-bold text-slate-900">Your rights</h2>
+    <p>
+      You can ask to see, correct or delete your data. Write to {site.email}.
+    </p>
+    <p class="text-sm text-slate-500">[HAVE A LEGAL EXPERT CHECK THIS TEXT BEFORE PUBLISHING]</p>
+  </main>
+  <Footer />
+</Layout>

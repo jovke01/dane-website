@@ -1,0 +1,9 @@
+---
+// Text logo. Replace with an <img> or inline SVG when a real logo exists.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span class:list={['whitespace-nowrap font-logo font-semibold leading-none tracking-tight text-slate-900', className]}>Dane Analytics</span>

@@ -1,0 +1,88 @@
+---
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const accessKey = import.meta.env.PUBLIC_FORM_ACCESS_KEY ?? '';
+const field =
+  'mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100';
+---
+
+<form id="contact-form" method="post" action={endpoint} class="space-y-5">
+  {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="block text-sm font-medium text-slate-700">
+      Full name*
+      <input type="text" name="name" required autocomplete="name" class={field} />
+    </label>
+    <label class="block text-sm font-medium text-slate-700">
+      Team or club*
+      <input type="text" name="company" required autocomplete="organization" class={field} />
+    </label>
+    <label class="block text-sm font-medium text-slate-700">
+      Email*
+      <input type="email" name="email" required autocomplete="email" class={field} />
+    </label>
+    <label class="block text-sm font-medium text-slate-700">
+      Phone
+      <input type="tel" name="phone" autocomplete="tel" class={field} />
+    </label>
+  </div>
+
+  <label class="block text-sm font-medium text-slate-700">
+    What do you need?
+    <select name="need" class={field}>
+      <option>Single analysis</option>
+      <option>Monthly analysis (4 per month)</option>
+      <option>Not sure, I need advice</option>
+    </select>
+  </label>
+
+  <label class="block text-sm font-medium text-slate-700">
+    Message
+    <textarea name="message" rows="4" class={field}></textarea>
+  </label>
+
+  <button type="submit" class="w-full rounded-lg bg-brand-700 px-6 py-3 text-base font-semibold text-white hover:bg-brand-900 sm:w-auto">
+    Send message
+  </button>
+  <p class="text-sm text-slate-500">
+    Your details are used only to reply to you. Nothing is shared with third parties.
+  </p>
+  <p id="form-status" role="status" class="hidden rounded-lg px-4 py-3 text-sm font-medium"></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  // Links with data-check="<field name>" tick that checkbox before jumping to the form.
+  document.querySelectorAll<HTMLElement>('[data-check]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const box = form?.elements.namedItem(link.dataset.check!);
+      if (box instanceof HTMLInputElement) box.checked = true;
+    });
+  });
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      if (!form.action) return;
+      e.preventDefault();
+      const show = (msg: string, ok: boolean) => {
+        status.textContent = msg;
+        status.className =
+          'rounded-lg px-4 py-3 text-sm font-medium ' +
+          (ok ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800');
+      };
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('Thank you! Your message was received. Expect a reply within [REPLY TIME, e.g. 24 hours].', true);
+      } catch {
+        show('Sending failed. Try again or write to us directly by email.', false);
+      }
+    });
+  }
+</script>
