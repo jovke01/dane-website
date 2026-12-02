@@ -16,7 +16,7 @@ Analysis like this exists for professional clubs, but it is far too expensive fo
 
 ## Authenticity
 
-This is not amateur work from someone who thinks he knows. The analyst has more than 18 years in basketball, as a player and as a coach. Show it in the hero trust line, the solution, the about section and the FAQ. Add concrete details (teams, levels, roles) when provided. Never invent them.
+This is not amateur work from someone who thinks he knows. The analyst has 12 years as a player and 6 years as a coach. One dedicated Experience section carries the full story. Elsewhere use only a light sprinkle (hero trust line, FAQ, short mentions of "player and coach"). Do not claim a combined total until confirmed (12 + 6 may overlap). Add concrete details (teams, levels, roles) when provided. Never invent them.
 
 ## Audience
 
@@ -66,7 +66,7 @@ Fixed public prices, sold by frequency, with two tabs: club analytics and indivi
 - Copy flow: problem, solution, proof, offer, call to action.
 - One clear primary call to action (contact form).
 - Sections, in order: hero, problem, solution, requirements (optional), services, why a blog (optional), packages, add-on (optional), guarantee band, process, about, references, FAQ, contact.
-- Message emphasis: leave the data to me, keep your energy on the court (never say coaches cannot do it themselves), pro-level analysis for smaller clubs, real experience (18+ years, player and coach), value over price, fast delivery, fixed price with no surprises.
+- Message emphasis: leave the data to me, keep your energy on the court (never say coaches cannot do it themselves), pro-level analysis for smaller clubs, real experience (12 years player, 6 years coach), value over price, fast delivery, fixed price with no surprises.
 - UI/UX: strong hierarchy, mobile first, fast load, accessible contrast, visible CTA above the fold.
 
 ## Stack

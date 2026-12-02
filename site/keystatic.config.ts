@@ -96,6 +96,19 @@ export default config({
           },
           { label: '3. Solution' },
         ),
+        experience: fields.object(
+          {
+            title: text('Title', true),
+            subtitle: text('Subtitle', true),
+            stats: fields.array(
+              fields.object({ value: text('Number'), label: text('Label'), text: text('Detail', true) }),
+              { label: 'Numbers', itemLabel: (p) => p.fields.label.value || 'Number' },
+            ),
+            body: text('Paragraph', true),
+            note: text('Proof note', true),
+          },
+          { label: '3b. Experience' },
+        ),
         requirements: fields.object(
           {
             title: text('Title', true),

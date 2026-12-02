@@ -13,7 +13,7 @@ Services · Packages · Process · About · FAQ · **Get in touch** (button)
 - Eyebrow: Keep your energy on the court, not in the data.
 - Title: Your personal analyst, on time.
 - Buttons: Send me your game / See the packages
-- Trust line: I take only a few clients · 18+ years as player and coach · Full analysis in a few days
+- Trust line: I take only a few clients · 12 years player, 6 years coach · Full analysis in a few days
 
 ## 2. Problem (`problem`)
 
@@ -29,16 +29,26 @@ Services · Packages · Process · About · FAQ · **Get in touch** (button)
   - Unclear value: You are not sure what a match analysis would actually change for your team.
   - Reports without basketball sense: Someone who never coached reads numbers, not the game.
   - Energy in the wrong place: Hours go into video and numbers instead of training and players.
-- Answer band: **I take only a few clients, so I can focus on you. Your personal analyst, on time.** With 18+ years in basketball as a player and as a coach.
+- Answer band: **I take only a few clients, so I can focus on you. Your personal analyst, on time.** Made by someone who has played and coached.
 
 ## 3. Solution (`solution`)
 
 - Title: The match analysis pro clubs rely on, built for your club.
-- Subtitle: I take only a few clients, so I can focus on you. Pro-level analysis from someone with 18+ years as a player and as a coach.
+- Subtitle: I take only a few clients, so I can focus on you. Pro-level analysis from a player and coach.
 - Pillars:
-  - Experienced: Written by a former player and coach with 18+ years in the game, not by someone guessing.
+  - Experienced: Written by someone who has played and coached, not by someone guessing.
   - Useful: I handle the video and the data. You get a short list of what to train next, so your energy stays on the court.
   - Personal: Few clients means your team or player gets my full focus, and the analysis arrives on time.
+
+## 3b. Experience (`experience`)
+
+- Title: Played it. Coached it. Now I analyse it.
+- Subtitle: I know basketball from both sides of the game.
+- Numbers:
+  - 12 years as a player: [Add teams and levels.]
+  - 6 years as a coach: [Add teams and levels.]
+- Body: As a player I know what the game feels like on the court. As a coach I know what a team needs to hear after it. That is how I read your game.
+- Proof note: [Add one concrete proof: a league, a title, a team you worked with. Only if true.]
 
 ## 4. Requirements (`requirements`)
 
@@ -129,7 +139,7 @@ Services · Packages · Process · About · FAQ · **Get in touch** (button)
 ## 9. About (`about`)
 
 - Title: Hello, I am Dane
-- I have been in basketball for more than 18 years, as a player and as a coach. [Add true details: teams, levels, roles.]
+- I am a basketball player and coach who now analyses games. [Add a short personal background.]
 - You talk directly to the person who watches your game and writes your report.
 - Bold closing line: **I take only a few clients, so I can focus on you. Your personal analyst, on time.**
 
@@ -142,7 +152,7 @@ Removed. No client names yet. Sample report to be added later (see backlog).
 1. How much does it cost? The price is fixed and on this page. It does not change and has no extra costs.
 2. Can my coach do this himself? Yes, a good coach can. This service is for people who want to improve and spend their energy on the court, not in the data. Leave the data to me.
 3. Is match analysis useful for a smaller club? Yes. Every level repeats habits that cost games. A clear review shows which ones. You do not need a pro staff to use it.
-4. Who writes the analysis? I do. I have more than 18 years in basketball, as a player and as a coach. [Add details.]
+4. Who writes the analysis? I do. I played for 12 years and coached for 6. [Add details.]
 5. What video do you need? [Full match, any camera angle. Confirm formats and quality.]
 6. How fast do I get the analysis? A full analysis takes a few days. [Confirm exact time.] The delivery date is in your offer and I keep it.
 7. Why do you take few clients? So I can focus on you. Each client gets my full attention and a report made for them.

@@ -4,7 +4,7 @@
     "title": "Your personal analyst, on time.",
     "primaryButton": "Send me your game",
     "secondaryButton": "See the packages",
-    "proof": "I take only a few clients · 18+ years as player and coach · Full analysis in a few days"
+    "proof": "I take only a few clients · 12 years player, 6 years coach · Full analysis in a few days"
   },
   "problem": {
     "title": "Match analysis is not only for professional clubs.",
@@ -32,15 +32,15 @@
         "text": "Hours go into video and numbers instead of training and players."
       }
     ],
-    "answer": "**I take only a few clients, so I can focus on you. Your personal analyst, on time.** With 18+ years in basketball as a player and as a coach."
+    "answer": "**I take only a few clients, so I can focus on you. Your personal analyst, on time.** Made by someone who has played and coached."
   },
   "solution": {
     "title": "The match analysis pro clubs rely on, built for your club.",
-    "subtitle": "I take only a few clients, so I can focus on you. Pro-level analysis from someone with 18+ years as a player and as a coach.",
+    "subtitle": "I take only a few clients, so I can focus on you. Pro-level analysis from a player and coach.",
     "pillars": [
       {
         "title": "Experienced",
-        "text": "Written by a former player and coach with 18+ years in the game, not by someone guessing."
+        "text": "Written by someone who has played and coached, not by someone guessing."
       },
       {
         "title": "Useful",
@@ -51,6 +51,24 @@
         "text": "Few clients means your team or player gets my full focus, and the analysis arrives on time."
       }
     ]
+  },
+  "experience": {
+    "title": "Played it. Coached it. Now I analyse it.",
+    "subtitle": "I know basketball from both sides of the game.",
+    "stats": [
+      {
+        "value": "12",
+        "label": "years as a player",
+        "text": "[Add teams and levels.]"
+      },
+      {
+        "value": "6",
+        "label": "years as a coach",
+        "text": "[Add teams and levels.]"
+      }
+    ],
+    "body": "As a player I know what the game feels like on the court. As a coach I know what a team needs to hear after it. That is how I read your game.",
+    "note": "[Add one concrete proof: a league, a title, a team you worked with. Only if true.]"
   },
   "requirements": {
     "title": "What I need from you",
@@ -227,7 +245,7 @@
     "title": "Hello, I am Dane",
     "photoPlaceholder": "[PHOTO]",
     "paragraphs": [
-      "I have been in basketball for more than 18 years, as a player and as a coach. [Add true details: teams, levels, roles.]",
+      "I am a basketball player and coach who now analyses games. [Add a short personal background.]",
       "You talk directly to the person who watches your game and writes your report."
     ],
     "emphasis": "I take only a few clients, so I can focus on you. Your personal analyst, on time."
@@ -249,7 +267,7 @@
       },
       {
         "q": "Who writes the analysis?",
-        "a": "I do. I have more than 18 years in basketball, as a player and as a coach. [Add details.]"
+        "a": "I do. I played for 12 years and coached for 6. [Add details.]"
       },
       {
         "q": "What video do you need?",

@@ -83,8 +83,23 @@ const btn = 'inline-flex items-center justify-center rounded-lg px-6 py-3 text-b
       </ol>
     </Section>
 
+    <!-- 3b. Experience (dedicated section) -->
+    <Section id="experience" title={c.experience.title} subtitle={c.experience.subtitle} tone="soft">
+      <div class="grid gap-6 md:grid-cols-2">
+        {c.experience.stats.map((st) => (
+          <div class="rounded-xl border border-slate-200 bg-white p-8">
+            <p class="text-6xl font-bold tracking-tight text-brand-700">{st.value}</p>
+            <h3 class="mt-2 text-xl font-semibold text-slate-900">{st.label}</h3>
+            <p class="mt-2 text-slate-600">{st.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl text-lg text-slate-700">{c.experience.body}</p>
+      <p class="mt-4 max-w-3xl text-slate-600">{c.experience.note}</p>
+    </Section>
+
     <!-- 4. Requirements (optional: what the client must provide) -->
-    <Section title={c.requirements.title} subtitle={c.requirements.subtitle} tone="soft">
+    <Section title={c.requirements.title} subtitle={c.requirements.subtitle}>
       <div class="grid gap-6 md:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-6 md:p-8">
           <h3 class="font-display text-lg font-semibold text-slate-900">{c.requirements.listTitle}</h3>
@@ -114,7 +129,7 @@ const btn = 'inline-flex items-center justify-center rounded-lg px-6 py-3 text-b
     </Section>
 
     <!-- 5. Services -->
-    <Section id="services" title={c.services.title} tone="white">
+    <Section id="services" title={c.services.title} tone="soft">
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {c.services.items.map((f) => (
           <li class="rounded-xl border border-slate-200 bg-white p-6">
