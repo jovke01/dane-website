@@ -23,6 +23,7 @@ jobs:
         with:
           path: site
           package-manager: npm@latest
+          node-version: 24
   deploy:
     needs: build
     runs-on: ubuntu-latest
