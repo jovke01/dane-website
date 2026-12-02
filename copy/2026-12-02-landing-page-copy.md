@@ -10,18 +10,18 @@ Services · Packages · Process · About · FAQ · **Get in touch** (button)
 
 ## 1. Hero (`hero`)
 
-- Eyebrow: Keep your energy on the court, not in the data.
-- Title: Your personal analyst, on time.
+- Eyebrow: Basketball analysis: keep your energy on the court, not in the data.
+- Title: Your personal basketball analyst, on time.
 - Buttons: Send me your game / See the packages
-- Trust line: I take only a few clients · 12 years player, 6 years coach · Full analysis in a few days
+- Trust line: I take only a few clients · 12 years playing, 6 coaching basketball · Full analysis in a few days
 
 ## 2. Problem (`problem`)
 
-- Title: Match analysis is not only for professional clubs.
-- Subtitle: Pro clubs have analysts. Most clubs do not, and they feel it.
+- Title: Basketball match analysis is not only for professional clubs.
+- Subtitle: Pro basketball clubs have analysts. Most clubs do not, and they feel it.
 - You may have heard or seen:
   - "We are not at that level. We do not need it."
-  - Services made for pro clubs, with pro staff, for pro budgets.
+  - Basketball analysis made for pro clubs, with pro staff, for pro budgets.
   - Reports from people who read numbers but never coached a game.
 - Reassurance: It is not your fault. Analysis like this was never made for clubs your size.
 - Objection box: Our coach can do this himself? Of course a good coach can. But every hour in the video and the numbers is an hour not spent with the players. You focus on improving. Leave the data to me.
@@ -29,24 +29,24 @@ Services · Packages · Process · About · FAQ · **Get in touch** (button)
   - Unclear value: You are not sure what a match analysis would actually change for your team.
   - Reports without basketball sense: Someone who never coached reads numbers, not the game.
   - Energy in the wrong place: Hours go into video and numbers instead of training and players.
-- Answer band: **I take only a few clients, so I can focus on you. Your personal analyst, on time.** Made by someone who has played and coached.
+- Answer band: **I take only a few clients, so I can focus on you. Your personal analyst, on time.** Made by someone who has played and coached basketball.
 
 ## 3. Solution (`solution`)
 
-- Title: The match analysis pro clubs rely on, built for your club.
-- Subtitle: I take only a few clients, so I can focus on you. Pro-level analysis from a player and coach.
+- Title: The basketball match analysis pro clubs rely on, built for your club.
+- Subtitle: I take only a few clients, so I can focus on you. Pro-level basketball analysis from a player and coach.
 - Pillars:
-  - Experienced: Written by someone who has played and coached, not by someone guessing.
+  - Experienced: Written by someone who has played and coached basketball, not by someone guessing.
   - Useful: I handle the video and the data. You get a short list of what to train next, so your energy stays on the court.
   - Personal: Few clients means your team or player gets my full focus, and the analysis arrives on time.
 
 ## 3b. Experience (`experience`)
 
-- Title: Played it. Coached it. Now I analyse it.
+- Title: Played basketball. Coached it. Now I analyse it.
 - Subtitle: I know basketball from both sides of the game.
 - Numbers:
-  - 12 years as a player: [Add teams and levels.]
-  - 6 years as a coach: [Add teams and levels.]
+  - 12 years as a basketball player: [Add teams and levels.]
+  - 6 years as a basketball coach: [Add teams and levels.]
 - Body: As a player I know what the game feels like on the court. As a coach I know what a team needs to hear after it. That is how I read your game.
 - Proof note: [Add one concrete proof: a league, a title, a team you worked with. Only if true.]
 
@@ -70,10 +70,10 @@ Services · Packages · Process · About · FAQ · **Get in touch** (button)
 
 ## 5. Services (`services`)
 
-- Title: What you get
-- Post-game review: Full match video and stats review: what worked, what failed, what to fix.
+- Title: What you get from a basketball analyst
+- Post-game review: Full basketball match video and stats review: what worked, what failed, what to fix.
 - Key moments: The runs, turnovers and defensive breakdowns that decided the game.
-- Team patterns: Habits that repeat across possessions, good and bad.
+- Team patterns: Habits that repeat across possessions, in attack and in defence, good and bad.
 - Player profile: Strengths, weak spots and a development focus for one player.
 - Practical recommendations: Three to five things to train this week.
 - Full analysis in a few days: Delivered at the agreed time. [Confirm exact days.]
@@ -151,8 +151,8 @@ Removed. No client names yet. Sample report to be added later (see backlog).
 
 1. How much does it cost? The price is fixed and on this page. It does not change and has no extra costs.
 2. Can my coach do this himself? Yes, a good coach can. This service is for people who want to improve and spend their energy on the court, not in the data. Leave the data to me.
-3. Is match analysis useful for a smaller club? Yes. Every level repeats habits that cost games. A clear review shows which ones. You do not need a pro staff to use it.
-4. Who writes the analysis? I do. I played for 12 years and coached for 6. [Add details.]
+3. Is basketball match analysis useful for a smaller club? Yes. Every level repeats habits that cost games. A clear review shows which ones. You do not need a pro staff to use it.
+4. Who writes the analysis? I do. I played basketball for 12 years and coached for 6. [Add details.]
 5. What video do you need? [Full match, any camera angle. Confirm formats and quality.]
 6. How fast do I get the analysis? A full analysis takes a few days. [Confirm exact time.] The delivery date is in your offer and I keep it.
 7. Why do you take few clients? So I can focus on you. Each client gets my full attention and a report made for them.
@@ -164,5 +164,5 @@ Removed. No client names yet. Sample report to be added later (see backlog).
 
 ## 12. Contact (`contact`)
 
-- Title: Email me your game.
+- Title: Email me your basketball game.
 - Body: Send your name, your team or position, the game video and what you want to learn. I confirm within [24 hours] and give you the delivery date. The price is the one on this page.

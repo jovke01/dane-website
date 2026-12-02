@@ -66,7 +66,7 @@ Fixed public prices, sold by frequency, with two tabs: club analytics and indivi
 - Copy flow: problem, solution, proof, offer, call to action.
 - One clear primary call to action (contact form).
 - Sections, in order: hero, problem, solution, requirements (optional), services, why a blog (optional), packages, add-on (optional), guarantee band, process, about, references, FAQ, contact.
-- Message emphasis: leave the data to me, keep your energy on the court (never say coaches cannot do it themselves), pro-level analysis for smaller clubs, real experience (12 years player, 6 years coach), value over price, fast delivery, fixed price with no surprises.
+- Message emphasis: BASKETBALL first (say basketball in hero, problem, solution, services, FAQ; the site must never read as multi-sport), leave the data to me, keep your energy on the court (never say coaches cannot do it themselves), pro-level analysis for smaller clubs, real experience (12 years player, 6 years coach), value over price, fast delivery, fixed price with no surprises.
 - UI/UX: strong hierarchy, mobile first, fast load, accessible contrast, visible CTA above the fold.
 
 ## Stack

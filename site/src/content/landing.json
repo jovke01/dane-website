@@ -1,18 +1,18 @@
 {
   "hero": {
-    "eyebrow": "Keep your energy on the court, not in the data.",
-    "title": "Your personal analyst, on time.",
+    "eyebrow": "Basketball analysis: keep your energy on the court, not in the data.",
+    "title": "Your personal basketball analyst, on time.",
     "primaryButton": "Send me your game",
     "secondaryButton": "See the packages",
-    "proof": "I take only a few clients · 12 years player, 6 years coach · Full analysis in a few days"
+    "proof": "I take only a few clients · 12 years playing, 6 coaching basketball · Full analysis in a few days"
   },
   "problem": {
-    "title": "Match analysis is not only for professional clubs.",
-    "subtitle": "Pro clubs have analysts. Most clubs do not, and they feel it.",
+    "title": "Basketball match analysis is not only for professional clubs.",
+    "subtitle": "Pro basketball clubs have analysts. Most clubs do not, and they feel it.",
     "triedTitle": "You may have heard or seen",
     "tried": [
       "\"We are not at that level. We do not need it.\"",
-      "Services made for pro clubs, with pro staff, for pro budgets.",
+      "Basketball analysis made for pro clubs, with pro staff, for pro budgets.",
       "Reports from people who read numbers but never coached a game."
     ],
     "triedNote": "It is not your fault. Analysis like this was never made for clubs your size.",
@@ -32,15 +32,15 @@
         "text": "Hours go into video and numbers instead of training and players."
       }
     ],
-    "answer": "**I take only a few clients, so I can focus on you. Your personal analyst, on time.** Made by someone who has played and coached."
+    "answer": "**I take only a few clients, so I can focus on you. Your personal analyst, on time.** Made by someone who has played and coached basketball."
   },
   "solution": {
-    "title": "The match analysis pro clubs rely on, built for your club.",
-    "subtitle": "I take only a few clients, so I can focus on you. Pro-level analysis from a player and coach.",
+    "title": "The basketball match analysis pro clubs rely on, built for your club.",
+    "subtitle": "I take only a few clients, so I can focus on you. Pro-level basketball analysis from a player and coach.",
     "pillars": [
       {
         "title": "Experienced",
-        "text": "Written by someone who has played and coached, not by someone guessing."
+        "text": "Written by someone who has played and coached basketball, not by someone guessing."
       },
       {
         "title": "Useful",
@@ -53,17 +53,17 @@
     ]
   },
   "experience": {
-    "title": "Played it. Coached it. Now I analyse it.",
+    "title": "Played basketball. Coached it. Now I analyse it.",
     "subtitle": "I know basketball from both sides of the game.",
     "stats": [
       {
         "value": "12",
-        "label": "years as a player",
+        "label": "years as a basketball player",
         "text": "[Add teams and levels.]"
       },
       {
         "value": "6",
-        "label": "years as a coach",
+        "label": "years as a basketball coach",
         "text": "[Add teams and levels.]"
       }
     ],
@@ -94,12 +94,12 @@
     "tip": "Send the video within [X hours] after the game for the fastest delivery."
   },
   "services": {
-    "title": "What you get",
+    "title": "What you get from a basketball analyst",
     "items": [
       {
         "icon": "chart",
         "title": "Post-game review",
-        "text": "Full match video and stats review: what worked, what failed, what to fix."
+        "text": "Full basketball match video and stats review: what worked, what failed, what to fix."
       },
       {
         "icon": "search",
@@ -109,7 +109,7 @@
       {
         "icon": "text",
         "title": "Team patterns",
-        "text": "Habits that repeat across possessions, good and bad."
+        "text": "Habits that repeat across possessions, in attack and in defence, good and bad."
       },
       {
         "icon": "trust",
@@ -262,12 +262,12 @@
         "a": "Yes, a good coach can. This service is for people who want to improve and spend their energy on the court, not in the data. Leave the data to me."
       },
       {
-        "q": "Is match analysis useful for a smaller club?",
+        "q": "Is basketball match analysis useful for a smaller club?",
         "a": "Yes. Every level repeats habits that cost games. A clear review shows which ones. You do not need a pro staff to use it."
       },
       {
         "q": "Who writes the analysis?",
-        "a": "I do. I played for 12 years and coached for 6. [Add details.]"
+        "a": "I do. I played basketball for 12 years and coached for 6. [Add details.]"
       },
       {
         "q": "What video do you need?",
@@ -304,7 +304,7 @@
     ]
   },
   "contact": {
-    "title": "Email me your game.",
+    "title": "Email me your basketball game.",
     "body": "Send your name, your team or position, the game video and what you want to learn. I confirm within [24 hours] and give you the delivery date. The price is the one on this page."
   }
 }
