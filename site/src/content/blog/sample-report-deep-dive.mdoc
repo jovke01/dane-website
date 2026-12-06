@@ -34,6 +34,15 @@ A note before we start. The sample covers the first half only (Q1 and Q2), so Q3
 
 After two quarters the Lakers lead **25 to 20**.
 
+{% stats %}
+{% stat value="+5" label="Lakers lead at half" note="25 to 20" /%}
+{% stat value="30%" label="Bulls field goal %" note="Lakers shot 40%" tone="bad" /%}
+{% stat value="11" label="Bulls turnovers" note="Lakers had 7" tone="bad" /%}
+{% stat value="0/7" label="Bulls threes made" tone="bad" /%}
+{% stat value="11-9" label="Rebounds, Bulls edge" tone="good" /%}
+{% stat value="86%" label="Bulls free throw %" note="Lakers 55%" tone="good" /%}
+{% /stats %}
+
 {% table %}
 * Team
 * Points
@@ -62,6 +71,12 @@ After two quarters the Lakers lead **25 to 20**.
 * 9
 * 6
 {% /table %}
+
+{% versus label="Field goal %" a=30 b=40 suffix="%" /%}
+
+{% versus label="Effective FG % (threes count extra)" a=30 b=48 suffix="%" /%}
+
+{% versus label="Turnovers (fewer is better)" a=11 b=7 lowerBetter=true /%}
 
 The Bulls actually won the rebounding (11 to 9) and shot better from the line. They still trail. Three numbers explain why: they took **3 more shots** and missed more of them, they gave the ball away **4 more times**, and they made **no threes**. Read on and you see where each of these comes from.
 
@@ -122,11 +137,19 @@ Green is good, red is bad and yellow is in the middle. Next to the map are table
 
 ### The Bulls: everything inside, nothing outside
 
+{% stats %}
+{% stat value="15" label="shots in the paint" note="out of 22 with a logged location" /%}
+{% stat value="7" label="made, all in the paint" tone="good" /%}
+{% stat value="0/7" label="outside the paint" tone="bad" /%}
+{% /stats %}
+
 Of 22 shots with a logged location, **15 were in the paint** and they made 7 of them. Outside the paint they were **0 for 7**. Every Bulls basket in this sample came from the paint.
 
 That reads two ways. It is good that the team gets to the rim. It is a problem that the rest of the court is a dead zone. Defenders can sag into the paint and dare the Bulls to shoot, because the answer so far is a miss. The sample shows the Bulls need either a shooter to stretch the floor or a plan to get easier shots from outside.
 
-Careful with the map: the green 100% zones on the Bulls map are a single shot each. They are a hint, not a trend. The paint, with 15 shots, is the number to trust.
+{% callout type="warning" title="Careful with small samples" %}
+The green 100% zones on the Bulls map are a single shot each. They are a hint, not a trend. The paint, with 15 shots, is the number to trust.
+{% /callout %}
 
 ### The Lakers: the opposite profile
 
@@ -136,7 +159,9 @@ The Lakers took about **6 in 10 shots from three** (12 of 20 by the box score). 
 
 This is one of the most useful things the report can show. Same team, two different quarters, and the shot map tells you which shots were the problem. It does not need a coach to rewatch the video to find it.
 
-*A short note on the numbers: the location tables are a pattern view. Totals can differ by a shot or two from the box score. Use the box score for totals and the map for "where".*
+{% callout type="insight" title="Which number to trust" %}
+The location tables are a pattern view. Totals can differ by a shot or two from the box score. Use the box score for totals and the map for "where".
+{% /callout %}
 
 ## Page 3 and 8: shots by play type
 
@@ -183,6 +208,8 @@ This is the page I find the most useful for a coach. Instead of asking *where* t
 * 50%
 {% /table %}
 
+{% versus label="Bulls shooting %, by how the shot was made" a=56 b=14 suffix="%" aName="Transition + cut" bName="Half-court" /%}
+
 Group the plays and the picture is very clear. In **transition and on cuts**, the Bulls shot **5 of 9 (56%)**. In the half-court, which means pick and roll, isolation, post up and spot up, they shot **2 of 14 (14%)**.
 
 The Bulls are a good running team and a poor half-court team. Their best offence is the one that starts before the defence is set. For practice, that suggests two things: keep pushing the pace after rebounds and turnovers, and build a simple set that gives the half-court some structure, so it does not turn into isolation. All 5 isolation attempts came from only two players.
@@ -223,6 +250,8 @@ The Bulls are a good running team and a poor half-court team. Their best offence
 * 0%
 {% /table %}
 
+{% versus label="Lakers shooting %, by how the shot was made" a=100 b=22 suffix="%" aName="Cut + screen" bName="Spot-up" /%}
+
 The Lakers have the opposite story. Their **off-ball movement was perfect: 5 of 5** on cuts and off screens. Their **catch-and-shoot threes were not: 2 of 9** on spot-ups. They get good looks by moving without the ball and waste a lot of possessions by standing and shooting.
 
 Note the volume as well. Spot-up was by far the most used play type (9 of 20 shots), and it was the least effective one. That is the kind of thing that is easy to feel as a coach ("we shoot a lot of open threes") and hard to quantify without tracking. The report quantifies it.
@@ -235,7 +264,9 @@ Nothing new is calculated here. The charts exist so you can see in a few seconds
 
 ## So, what would a coach do with this?
 
-Here is how I would turn this sample into a training week. This is an example of the type of recommendation, not part of the PDF:
+{% callout type="coach" title="Example only" %}
+Here is how I would turn this sample into a training week. This is an example of the type of recommendation, not part of the PDF.
+{% /callout %}
 
 **Bulls**
 

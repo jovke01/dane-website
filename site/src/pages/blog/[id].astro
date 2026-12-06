@@ -13,17 +13,99 @@ const { post } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
 ---
 
 <Layout title={`${post.data.title} | Blog`} description={post.data.description}>
+  <div id="read-progress" class="fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-brand-600" aria-hidden="true"></div>
   <Header />
-  <main class="mx-auto max-w-3xl px-6 py-16">
-    <a href={`${base}/blog`} class="text-sm font-medium text-brand-700 hover:underline">← Blog</a>
-    <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-900">{post.data.title}</h1>
-    <time datetime={post.data.date.toISOString()} class="mt-2 block text-sm text-slate-500">{fmt.format(post.data.date)}</time>
-    <article class="prose-content mt-8 space-y-4 text-slate-700">
-      <Content />
-    </article>
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-slate-950 text-white">
+      <svg
+        class="court-art pointer-events-none absolute -right-20 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 text-brand-600 opacity-25 md:-right-10 md:h-[40rem] md:w-[40rem]"
+        viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+      >
+        <rect x="4" y="12" width="56" height="40" rx="2" />
+        <path d="M32 12v40" />
+        <circle cx="32" cy="32" r="6" />
+        <path d="M4 25h14v14H4M60 25H46v14h14" />
+        <path d="M4 17.5H12A15 15 0 0 1 12 46.5H4M60 17.5H52A15 15 0 0 0 52 46.5H60" />
+        <path d="M22 18l4 4m0-4l-4 4M36 40l4 4m0-4l-4 4" />
+        <circle cx="38" cy="22" r="2.5" />
+        <circle cx="24" cy="44" r="2.5" />
+        <path class="court-path" d="M27 24c5 2 9 6 11 12" stroke-dasharray="2.5 2.5" />
+        <path d="M35 34l3 3 2-4" />
+      </svg>
+      <div class="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-brand-700 via-brand-600 to-transparent"></div>
+      <div class="relative mx-auto max-w-4xl px-6 py-16 md:py-24">
+        <a href={`${base}/blog`} class="text-sm font-semibold uppercase tracking-wider text-brand-100 hover:text-white">← Blog</a>
+        <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider">
+          <span class="rounded bg-brand-700 px-3 py-1 text-white">Deep dive</span>
+          <time datetime={post.data.date.toISOString()} class="text-slate-300">{fmt.format(post.data.date)}</time>
+          <span class="text-slate-500" aria-hidden="true">/</span>
+          <span class="text-slate-300">{minutes} min read</span>
+        </div>
+        <h1 class="hero-title mt-5 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight md:text-6xl">{post.data.title}</h1>
+        {post.data.description && <p class="mt-6 max-w-2xl text-lg text-slate-300">{post.data.description}</p>}
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-3xl px-6 py-14">
+      <article class="prose-content text-slate-700">
+        <Content />
+      </article>
+    </div>
   </main>
   <Footer />
 </Layout>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('read-progress');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const article = document.querySelector('.prose-content');
+  const targets = article ? [...article.querySelectorAll<HTMLElement>(':scope > article > *')] : [];
+  targets.forEach((el) => el.setAttribute('data-reveal', ''));
+  const all = article ? [...article.querySelectorAll<HTMLElement>('[data-reveal]')] : [];
+
+  const countUp = (el: HTMLElement) => {
+    const end = Number(el.dataset.count);
+    const pre = el.dataset.prefix ?? '';
+    const suf = el.dataset.suffix ?? '';
+    const dec = (el.dataset.count!.split('.')[1] ?? '').length;
+    if (reduce) return;
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / 900);
+      const v = end * (1 - Math.pow(1 - p, 3));
+      el.textContent = `${pre}${v.toFixed(dec)}${suf}`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    all.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+          el.classList.add('is-in');
+          el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+    );
+    all.forEach((el) => io.observe(el));
+  }
+</script>
