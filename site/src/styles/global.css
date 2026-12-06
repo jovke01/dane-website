@@ -391,8 +391,8 @@ html {
 .save-badge { display: inline-flex; width: fit-content; padding: 0.25rem 0.7rem; border-radius: 0.25rem; background: #052e16; color: #4ade80; font-size: 0.8rem; font-weight: 700; }
 
 /* Step label */
-.step-label { font-family: var(--font-logo); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-brand-700); }
-.step-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #e2e8f0; }
+.step-label { font-family: var(--font-logo); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #475569; }
+.step-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--color-brand-700); }
 
 /* FAQ */
 .faq details { border-top: 1px solid #e2e8f0; }

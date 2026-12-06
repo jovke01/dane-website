@@ -227,10 +227,11 @@
   },
   "promise": {
     "title": "Value you can use. Delivered on time.",
-    "intro": "**I take only a few clients, so I can focus on you.** You get analysis you can use before the next game. **Your personal analyst, on time.**",
-    "body": "The price is fixed and listed, so there is nothing to negotiate and no surprises. If I cannot deliver on time, I tell you before the deadline, not after.",
+    "lead": "You get analysis you can use before the next game.",
+    "leadAccent": "Your personal analyst, on time.",
+    "intro": "**I take only a few clients, so I can focus on you.**",
+    "body": "If I cannot deliver on time, I tell you before the deadline, not after.",
     "points": [
-      "The price on this page never changes.",
       "The analysis arrives when we agreed.",
       "I take few clients, so you get my full focus."
     ]
