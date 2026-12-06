@@ -56,6 +56,66 @@ export default defineMarkdocConfig({
         ]);
       },
     },
+    // {% intro %} ... {% /intro %}  opening block of a post
+    intro: {
+      render: 'section',
+      transform: (node, config) => new Tag('section', { class: 'intro' }, node.transformChildren(config)),
+    },
+    // {% introtitle eyebrow="" top="" a="Bulls" b="Lakers" aLogo="" bLogo="" meta="" sub="" bottom="" /%}
+    // Stacked headline with a scoreboard-style matchup card: [logo] [label + names] [logo]
+    introtitle: {
+      selfClosing: true,
+      attributes: {
+        eyebrow: { type: String },
+        top: { type: String },
+        a: { type: String, required: true },
+        b: { type: String, required: true },
+        aLogo: { type: String },
+        bLogo: { type: String },
+        meta: { type: String },
+        sub: { type: String },
+        bottom: { type: String },
+      },
+      transform: (node) => {
+        const { eyebrow, top, a, b, aLogo, bLogo, meta, sub, bottom } = node.attributes;
+        const badge = (name, logo) =>
+          new Tag('span', { class: 'it-side' }, [
+            logo
+              ? new Tag('img', { src: logo, alt: `${name} logo`, loading: 'lazy' }, [])
+              : new Tag('span', { class: 'it-mono', 'aria-hidden': 'true' }, [name.slice(0, 1)]),
+          ]);
+        const nameTag = (name) => new Tag('b', { class: 'it-name' }, [name]);
+        return new Tag('div', { class: 'intro-title' }, [
+          ...(eyebrow ? [new Tag('p', { class: 'it-eyebrow' }, [eyebrow])] : []),
+          ...(top || bottom
+            ? [new Tag('p', { class: 'it-line' }, [
+                ...(top ? [top] : []),
+                ...(bottom ? [' ', new Tag('span', { class: 'it-line-sub' }, [bottom])] : []),
+              ])]
+            : []),
+          new Tag('div', { class: 'it-vs', role: 'group', 'aria-label': `${a} versus ${b}` }, [
+            new Tag('span', { class: 'it-team it-a' }, [badge(a, aLogo), nameTag(a)]),
+            new Tag('div', { class: 'it-center' }, [
+              ...(meta ? [new Tag('span', { class: 'it-meta' }, [meta])] : []),
+              new Tag('i', { class: 'it-vsmark' }, ['vs']),
+              ...(sub ? [new Tag('span', { class: 'it-sub' }, [sub])] : []),
+            ]),
+            new Tag('span', { class: 'it-team it-b' }, [nameTag(b), badge(b, bLogo)]),
+          ]),
+        ]);
+      },
+    },
+    // {% matchup a="Bulls" b="Lakers" /%}  inline chip
+    matchup: {
+      selfClosing: true,
+      attributes: { a: { type: String, required: true }, b: { type: String, required: true } },
+      transform: (node) =>
+        new Tag('span', { class: 'matchup' }, [
+          new Tag('b', {}, [node.attributes.a]),
+          new Tag('i', {}, ['vs']),
+          new Tag('b', {}, [node.attributes.b]),
+        ]),
+    },
     // {% versus label="Turnovers" a=11 b=7 lowerBetter=true /%}
     versus: {
       selfClosing: true,
