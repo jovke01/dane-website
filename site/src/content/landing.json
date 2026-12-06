@@ -146,7 +146,7 @@
     ],
     "pdfButton": "Download the sample PDF",
     "pdfNote": "PDF, 10 pages, about 0.6 MB. Sample data from a two-quarter game.",
-    "blogButton": "Read the deep dive: how to read this report",
+    "blogButton": "Read the deep dive:\nhow to read this report",
     "blogText": "New to match analysis? The deep dive walks through the sample report page by page and shows what a coach can take from it."
   },
   "packages": {

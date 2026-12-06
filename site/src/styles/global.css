@@ -365,6 +365,13 @@ html {
 .check-list > li { position: relative; padding-left: 1.6rem; }
 .check-list > li + li { margin-top: 0.6rem; }
 .check-list > li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: var(--color-brand-600); }
+/* Checkbox variant: ticked square instead of a dot */
+.check-list-box > li { padding-left: 2rem; }
+.check-list-box > li::before {
+  top: 0.2em; width: 1.2rem; height: 1.2rem; border-radius: 0.25rem; background-color: var(--color-brand-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  background-size: 80%; background-position: center; background-repeat: no-repeat;
+}
 
 /* Dark band with orange rule */
 .band-dark { position: relative; overflow: hidden; background: #020617; color: #fff; }
