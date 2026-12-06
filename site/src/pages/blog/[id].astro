@@ -11,13 +11,14 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
 const fmt = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
 ---
 
 <Layout title={`${post.data.title} | Blog`} description={post.data.description}>
-  <div id="read-progress" class="fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-brand-600" aria-hidden="true"></div>
+  <div id="read-progress" class="fixed inset-x-0 top-[65px] z-[60] h-1 origin-left scale-x-0 bg-brand-600" aria-hidden="true"></div>
   <Header />
   <main>
     <!-- Hero -->
@@ -51,8 +52,37 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
       </div>
     </section>
 
-    <div class="mx-auto max-w-3xl px-6 py-14">
-      <article class="prose-content text-slate-700">
+    {toc.length > 0 && (
+      <details class="toc-mobile sticky top-[65px] z-40 border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-3 text-sm font-semibold text-slate-900">
+          <span class="flex min-w-0 items-center gap-2">
+            <span class="shrink-0 rounded bg-brand-700 px-2 py-0.5 text-xs font-bold text-white" data-toc-num>01</span>
+            <span class="truncate" data-toc-current>{toc[0].text}</span>
+          </span>
+          <span class="shrink-0 text-xs uppercase tracking-wider text-slate-500">Contents ▾</span>
+        </summary>
+        <ol class="toc-list max-h-[60vh] overflow-y-auto border-t border-slate-100 px-6 py-3">
+          {toc.map((h, i) => (
+            <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span>{h.text}</a></li>
+          ))}
+        </ol>
+      </details>
+    )}
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[15rem_minmax(0,1fr)] xl:gap-16">
+      {toc.length > 0 && (
+        <aside class="hidden lg:block" aria-label="Table of contents">
+          <nav class="sticky top-28">
+            <p class="mb-3 font-logo text-xs font-semibold uppercase tracking-[0.15em] text-brand-700">In this article</p>
+            <ol class="toc-list border-l-2 border-slate-200">
+              {toc.map((h, i) => (
+                <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )}
+      <article class="prose-content min-w-0 max-w-3xl text-slate-700">
         <Content />
       </article>
     </div>
@@ -67,8 +97,33 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
     const h = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
   };
-  addEventListener('scroll', onScroll, { passive: true });
+  const heads = [...document.querySelectorAll<HTMLElement>('.prose-content article > h2[id]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const curText = document.querySelector('[data-toc-current]');
+  const curNum = document.querySelector('[data-toc-num]');
+  let active = '';
+  const spy = () => {
+    let idx = -1;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= 140) idx = i; });
+    const id = idx >= 0 ? heads[idx].id : '';
+    if (id === active) return;
+    active = id;
+    links.forEach((a) => {
+      const on = a.dataset.tocLink === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    if (idx >= 0 && curText && curNum) {
+      curText.textContent = heads[idx].textContent;
+      curNum.textContent = String(idx + 1).padStart(2, '0');
+    }
+  };
+  document.querySelectorAll<HTMLAnchorElement>('.toc-mobile a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+  );
+  addEventListener('scroll', () => { onScroll(); spy(); }, { passive: true });
   onScroll();
+  spy();
 
   const article = document.querySelector('.prose-content');
   const targets = article ? [...article.querySelectorAll<HTMLElement>(':scope > article > *')] : [];
