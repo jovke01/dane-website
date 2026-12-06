@@ -15,18 +15,22 @@ const links = [
 ---
 
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 min-[360px]:gap-3 min-[360px]:px-6">
-    <a href={`${base}/`} aria-label="Dane Analytics, home" class="shrink-0"><Logo class="text-[19px] min-[360px]:text-[22px] lg:text-2xl" /></a>
-    <span class="hidden border-l border-slate-300 pl-3 text-xs font-semibold uppercase tracking-wider text-brand-700 xl:inline">Basketball analytics</span>
+  <div class="mx-auto flex h-16 max-w-6xl lg:w-4/5 lg:max-w-none items-center justify-between gap-2 px-4 min-[360px]:gap-3 min-[360px]:px-6">
+    <div class="flex shrink-0 items-center gap-3">
+      <a href={`${base}/`} aria-label="Dane Analytics, home" class="shrink-0"><Logo class="text-[19px] min-[360px]:text-[22px] lg:text-2xl" /></a>
+      <span class="hidden border-l border-slate-300 pl-3 text-xs font-semibold uppercase tracking-wider text-brand-700 xl:inline">Basketball analytics</span>
+    </div>
     <nav aria-label="Main navigation" class="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-8">
-      {links.map((l) => (
+      {links.map((l) => l.href === '/blog' ? (
+        <a href={`${base}${l.href}`} class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-700 hover:text-brand-700 focus-visible:border-brand-700 focus-visible:text-brand-700">{l.label}</a>
+      ) : (
         <a href={`${base}${l.href}`} class="relative py-2 text-sm font-medium text-slate-600 transition-colors after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-700 after:transition-transform after:duration-300 hover:text-brand-700 hover:after:scale-x-100 focus-visible:text-brand-700 focus-visible:after:scale-x-100">{l.label}</a>
       ))}
-      <a href={`${base}/#contact`} class="rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-900 lg:px-4">Get in touch</a>
+      <a href={`${base}/#contact`} class="rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-900 lg:px-4">Send me your game</a>
     </nav>
     <div class="flex items-center gap-2 min-[360px]:gap-3 md:hidden">
-      <a href={`${base}/blog`} class="whitespace-nowrap py-2 text-xs font-semibold text-slate-700 hover:text-brand-700 min-[360px]:text-sm">Blog</a>
-      <a href={`${base}/#contact`} class="whitespace-nowrap rounded-lg bg-brand-700 px-3 py-2 text-xs font-semibold text-white min-[360px]:text-sm">Get in touch</a>
+      <a href={`${base}/blog`} class="whitespace-nowrap rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand-700 hover:text-brand-700 min-[360px]:text-sm">Blog</a>
+      <a href={`${base}/#contact`} class="whitespace-nowrap rounded-lg bg-brand-700 px-3 py-2 text-xs font-semibold text-white min-[360px]:text-sm">Send me your game</a>
     </div>
   </div>
 </header>
