@@ -12,13 +12,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2);
+// "Title (pages 1 and 6)" -> title + muted page reference
+const splitTitle = (t: string) => {
+  const m = t.match(/^(.*?)\s*\((pages?\s[^)]*)\)$/i);
+  return m ? { title: m[1], ref: m[2] } : { title: t, ref: '' };
+};
+const toc = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ slug: h.slug, ...splitTitle(h.text) }));
 const fmt = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
 ---
 
 <Layout title={`${post.data.title} | Blog`} description={post.data.description}>
-  <div id="read-progress" class="fixed inset-x-0 top-[65px] z-[60] h-1 origin-left scale-x-0 bg-brand-600" aria-hidden="true"></div>
+  <div id="read-progress" class="fixed inset-x-0 top-[65px] z-[60] h-1 origin-left bg-brand-600" style="transform:scaleX(0)" aria-hidden="true"></div>
   <Header />
   <main>
     <!-- Hero -->
@@ -57,13 +64,13 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
         <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-3 text-sm font-semibold text-slate-900">
           <span class="flex min-w-0 items-center gap-2">
             <span class="shrink-0 rounded bg-brand-700 px-2 py-0.5 text-xs font-bold text-white" data-toc-num>01</span>
-            <span class="truncate" data-toc-current>{toc[0].text}</span>
+            <span class="truncate" data-toc-current>{toc[0].title}</span>
           </span>
           <span class="shrink-0 text-xs uppercase tracking-wider text-slate-500">Contents ▾</span>
         </summary>
         <ol class="toc-list max-h-[60vh] overflow-y-auto border-t border-slate-100 px-6 py-3">
           {toc.map((h, i) => (
-            <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span>{h.text}</a></li>
+            <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span><span>{h.title}</span></a></li>
           ))}
         </ol>
       </details>
@@ -74,11 +81,15 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
         <aside class="hidden lg:block" aria-label="Table of contents">
           <nav class="sticky top-28">
             <p class="mb-3 font-logo text-xs font-semibold uppercase tracking-[0.15em] text-brand-700">In this article</p>
-            <ol class="toc-list border-l-2 border-slate-200">
+            <div class="relative">
+            <div class="absolute bottom-0 left-0 top-0 w-0.5 bg-slate-200" aria-hidden="true"></div>
+            <div id="toc-progress" class="absolute left-0 top-0 h-full w-0.5 origin-top bg-brand-700" style="transform:scaleY(0)" aria-hidden="true"></div>
+            <ol class="toc-list">
               {toc.map((h, i) => (
-                <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span>{h.text}</a></li>
+                <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span><span>{h.title}</span></a></li>
               ))}
             </ol>
+            </div>
           </nav>
         </aside>
       )}
@@ -95,10 +106,24 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
   const bar = document.getElementById('read-progress');
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+    const p = h > 0 ? Math.min(1, scrollY / h) : 0;
+    if (bar) bar.style.transform = `scaleX(${p})`;
+    if (tocBar) tocBar.style.transform = `scaleY(${p})`;
   };
+  const tocBar = document.getElementById('toc-progress');
   const heads = [...document.querySelectorAll<HTMLElement>('.prose-content article > h2[id]')];
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  heads.forEach((h) => {
+    const m = (h.textContent ?? '').match(/^(.*?)\s*\((pages?\s[^)]*)\)$/i);
+    h.dataset.title = m ? m[1] : (h.textContent ?? '');
+    if (m) {
+      h.textContent = m[1] + ' ';
+      const ref = document.createElement('span');
+      ref.className = 'h2-ref';
+      ref.textContent = m[2];
+      h.appendChild(ref);
+    }
+  });
   const curText = document.querySelector('[data-toc-current]');
   const curNum = document.querySelector('[data-toc-num]');
   let active = '';
@@ -114,7 +139,7 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
     if (idx >= 0 && curText && curNum) {
-      curText.textContent = heads[idx].textContent;
+      curText.textContent = heads[idx].dataset.title ?? '';
       curNum.textContent = String(idx + 1).padStart(2, '0');
     }
   };
