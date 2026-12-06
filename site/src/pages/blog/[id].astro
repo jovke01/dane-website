@@ -83,8 +83,7 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
             <p class="mb-3 font-logo text-xs font-semibold uppercase tracking-[0.15em] text-brand-700">In this article</p>
             <div class="relative">
             <div class="absolute bottom-0 left-0 top-0 w-0.5 bg-slate-200" aria-hidden="true"></div>
-            <div id="toc-progress" class="absolute left-0 top-0 h-full w-0.5 origin-top bg-brand-700" style="transform:scaleY(0)" aria-hidden="true"></div>
-            <ol class="toc-list">
+            <ol class="toc-list relative">
               {toc.map((h, i) => (
                 <li><a href={`#${h.slug}`} data-toc-link={h.slug}><span class="toc-num">{String(i + 1).padStart(2, '0')}</span><span>{h.title}</span></a></li>
               ))}
@@ -108,9 +107,7 @@ const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 2
     const h = document.documentElement.scrollHeight - innerHeight;
     const p = h > 0 ? Math.min(1, scrollY / h) : 0;
     if (bar) bar.style.transform = `scaleX(${p})`;
-    if (tocBar) tocBar.style.transform = `scaleY(${p})`;
   };
-  const tocBar = document.getElementById('toc-progress');
   const heads = [...document.querySelectorAll<HTMLElement>('.prose-content article > h2[id]')];
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
   heads.forEach((h) => {
