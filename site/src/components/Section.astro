@@ -1,24 +1,23 @@
 ---
+// Landing section. Auto-numbered heading (see UI-STYLE-GUIDE.md).
 interface Props {
   id?: string;
   title: string;
   subtitle?: string;
   eyebrow?: string;
-  tone?: 'white' | 'soft';
-  framed?: boolean;
+  tone?: 'white' | 'soft' | 'dark';
 }
-const { id, title, subtitle, eyebrow, tone = 'white', framed = false } = Astro.props;
+const { id, title, subtitle, eyebrow, tone = 'white' } = Astro.props;
+const toneClass = { white: 'bg-white', soft: 'sec-soft', dark: 'sec-dark' }[tone];
 ---
 
-<section id={id} class:list={['py-20 md:py-24', tone === 'soft' ? 'bg-slate-50' : 'bg-white']}>
+<section id={id} class:list={['sec py-20 md:py-28', toneClass]}>
   <div class="mx-auto max-w-6xl px-6">
-   <div class:list={framed && 'rounded-3xl border border-slate-300 p-6 md:p-10'}>
-    <div class="max-w-3xl">
-      {eyebrow && <p class="mb-3 inline-block rounded bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700 ring-1 ring-brand-100">{eyebrow}</p>}
-      <h2 class="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl whitespace-break-spaces">{title}</h2>
-      {subtitle && <p class="mt-4 whitespace-pre-line text-lg text-slate-600">{subtitle}</p>}
+    <div class="sec-head" data-reveal>
+      {eyebrow && <p class="kicker">{eyebrow}</p>}
+      <h2 class="sec-title">{title}</h2>
+      {subtitle && <p class="sec-sub">{subtitle}</p>}
     </div>
-    <div class="mt-10"><slot /></div>
-   </div>
+    <div class="mt-12" data-reveal><slot /></div>
   </div>
 </section>
