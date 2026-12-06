@@ -23,6 +23,18 @@ Living task list for Dane Analytics. Resume from the first unchecked item.
 - [ ] UI/UX pass: mobile, contrast, speed (Lighthouse 90+).
 - [ ] Connect the repo to Cloudflare Pages and set the domain.
 
+## Report delivery (PIN-protected link, plan in `_research/2026-12-06-report-delivery-plan.md`)
+
+- [ ] Confirm the GitHub repo is private (report data lands in git), or move reports to a private repo.
+- [ ] Confirm Dane can run the Keystatic editor locally and push to git. If not, price a hosted editor.
+- [ ] Connect the repo to Cloudflare Pages (GitHub Pages is staging only). Remove the `/dane-website` base on go-live.
+- [ ] Add a `reports` Keystatic collection: header fields (client, opponent, date, score, video file, PDF file, PIN hash, expiry) plus a blocks list (text, stat grid, table, image, callout).
+- [ ] Add the static page `/r/<slug>` and a `/r/<slug>/print` page. Reuse blog components and `UI-STYLE-GUIDE.md`. Add `noindex`.
+- [ ] Pages Function on `/r/*`: PIN form, signed cookie, rate limit, serve prerendered HTML via `env.ASSETS.fetch`, stream zip from R2.
+- [ ] Print CSS: page breaks, final counter values, color adjust, embedded Sora font, cover page.
+- [ ] `new-delivery.sh`: print PDF with headless Chrome, build zip (PDF + MP4), upload to R2, generate slug and PIN, print email text.
+- [ ] Decide: link expiry, one PIN per delivery or per client, second email for the PIN.
+
 ## Open decisions
 
 - [ ] Add-on: none for now.
