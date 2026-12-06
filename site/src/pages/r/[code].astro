@@ -19,6 +19,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sections = report.teams
   .flatMap((team: any) => team.sections)
   .map((s: any, i: number) => ({ ...s, id: `section-${i + 1}`, num: String(i + 1).padStart(2, '0') }));
+// A donut shares one desktop row with the chart before it.
+const rows = (blocks: any[]) =>
+  blocks.reduce((out: any[][], b) => (b.type === 'donut' && out.length ? out.at(-1)!.push(b) : out.push([b]), out), []);
 ---
 
 <Layout title={`${title} | ${report.eyebrow}`} noindex>
@@ -74,7 +77,13 @@ const sections = report.teams
           {sections.map((section: any) => (
             <>
               <h2 id={section.id}>{section.title}</h2>
-              {section.blocks.map((block: any) => <ReportBlock block={block} />)}
+              {rows(section.blocks).map((row: any[]) =>
+                row.length > 1 ? (
+                  <div class="grid items-start gap-4 lg:grid-cols-2">{row.map((block) => <ReportBlock block={block} />)}</div>
+                ) : (
+                  <ReportBlock block={row[0]} />
+                ),
+              )}
             </>
           ))}
         </article>

@@ -2,7 +2,6 @@
 // One block of a client report: table, bars, donut or shot map.
 const { block } = Astro.props;
 const total = (label: string) => label === 'TEAM' || label === 'Total';
-const max = block.type === 'bars' ? Math.max(1, ...block.items.flatMap((i: any) => i.values)) : 1;
 const sum = block.type === 'donut' ? block.items.reduce((n: number, i: any) => n + i.value, 0) : 0;
 const share = (v: number) => (sum ? Math.round((v / sum) * 100) : 0);
 // Court spots in % of the map, basket at the top, in the order of the position table.
@@ -26,21 +25,37 @@ const tone = (z: any) => (!z.attempted ? 'bg-slate-700' : z.made / z.attempted >
   </div>
 )}
 
-{block.type === 'bars' && (
-  <div class="vs is-in">
-    <p class="vs-label">{block.title}</p>
-    {block.items.map((item: any) => (
-      <div class="mt-3">
-        <p class="text-sm font-semibold text-slate-900">{item.label}</p>
-        {item.values.map((v: number, i: number) => (
-          <div class:list={['vs-row vs-lead', i === 0 ? 'vs-a' : 'vs-b']}>
-            <span class="vs-name">{block.series[i]}</span>
-            <span class="vs-track"><span class="vs-bar" style={`--w:${(v / max) * 100}%`}></span></span>
-            <span class="vs-val">{Math.round(v)}{block.suffix}</span>
-          </div>
-        ))}
-      </div>
-    ))}
+{block.type === 'bars' && block.suffix === '%' && (
+  <div class="w-full overflow-hidden rounded-lg border border-slate-300">
+    <p class="kicker kicker-dark !mb-0 bg-slate-950 px-4 py-3">{block.title}</p>
+    <div class="grid grid-cols-[minmax(0,1fr)_6.5rem] items-stretch">
+      {block.items.map((item: any, row: number) => (
+        <>
+          <span class:list={['flex items-center border-t border-slate-200 px-4 py-2 font-semibold text-slate-900', row % 2 && 'bg-slate-50']}>{item.label}</span>
+          <span class:list={['border-l border-t border-slate-200 py-2 text-center font-display text-2xl font-extrabold tabular-nums text-brand-700', row % 2 && 'bg-slate-50']}>{Math.round(item.values[0])}%</span>
+        </>
+      ))}
+    </div>
+  </div>
+)}
+
+{block.type === 'bars' && block.suffix !== '%' && (
+  <div class="w-full overflow-hidden rounded-lg border border-slate-300">
+    <p class="kicker kicker-dark !mb-0 bg-slate-950 px-4 py-3">{block.title}</p>
+    <div class="grid grid-cols-[minmax(0,1fr)_6.5rem_5rem] items-stretch">
+      <span class="border-b-4 border-slate-900"></span>
+      {block.series.map((name: string) => (
+        <span class="border-b-4 border-l border-l-slate-200 border-b-slate-900 py-2 text-center font-logo text-[0.7rem] font-semibold uppercase tracking-wider text-slate-500">{name}</span>
+      ))}
+      {block.items.map((item: any, row: number) => (
+        <>
+          <span class:list={['flex items-center border-t border-slate-200 px-4 py-2 font-semibold text-slate-900', row % 2 && 'bg-slate-50']}>{item.label}</span>
+          {item.values.map((v: number, i: number) => (
+            <span class:list={['border-l border-t border-slate-200 py-2 text-center font-display text-2xl font-extrabold tabular-nums', i ? 'text-brand-700' : 'text-slate-900', row % 2 && 'bg-slate-50']}>{v}</span>
+          ))}
+        </>
+      ))}
+    </div>
   </div>
 )}
 
@@ -58,6 +73,17 @@ const tone = (z: any) => (!z.attempted ? 'bg-slate-700' : z.made / z.attempted >
         ))}
       </div>
     </div>
+    {block.points && (
+      <div class="mt-3 border-t-4 border-slate-900">
+        <p class="vs-label !mb-1 mt-3">{block.points.title}</p>
+        {[...block.points.items, block.points.total].map((item: any, i: number) => (
+          <p class:list={['flex items-center justify-between border-t border-slate-200 py-1 font-semibold text-slate-900', i === block.points.items.length && '!border-slate-900 text-brand-700']}>
+            <span>{item.label}</span>
+            <span class="font-display text-2xl font-extrabold tabular-nums">{item.value}</span>
+          </p>
+        ))}
+      </div>
+    )}
   </div>
 )}
 

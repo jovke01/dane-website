@@ -1532,7 +1532,28 @@
          "label": "2 Point",
          "value": 18
         }
-       ]
+       ],
+       "points": {
+        "title": "Points",
+        "items": [
+         {
+          "label": "3 Point",
+          "value": 0
+         },
+         {
+          "label": "2 Point",
+          "value": 14
+         },
+         {
+          "label": "Free throws",
+          "value": 6
+         }
+        ],
+        "total": {
+         "label": "Total",
+         "value": 20
+        }
+       }
       },
       {
        "type": "bars",
@@ -3174,7 +3195,28 @@
          "label": "2 Point",
          "value": 8
         }
-       ]
+       ],
+       "points": {
+        "title": "Points",
+        "items": [
+         {
+          "label": "3 Point",
+          "value": 9
+         },
+         {
+          "label": "2 Point",
+          "value": 10
+         },
+         {
+          "label": "Free throws",
+          "value": 6
+         }
+        ],
+        "total": {
+         "label": "Total",
+         "value": 25
+        }
+       }
       },
       {
        "type": "bars",
