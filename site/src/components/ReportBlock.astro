@@ -1,0 +1,84 @@
+---
+// One block of a client report: table, bars, donut or shot map.
+const { block } = Astro.props;
+const total = (label: string) => label === 'TEAM' || label === 'Total';
+const max = block.type === 'bars' ? Math.max(1, ...block.items.flatMap((i: any) => i.values)) : 1;
+const sum = block.type === 'donut' ? block.items.reduce((n: number, i: any) => n + i.value, 0) : 0;
+const share = (v: number) => (sum ? Math.round((v / sum) * 100) : 0);
+// Court spots in % of the map, basket at the top, in the order of the position table.
+const spots: Record<string, [number, number]> = {
+  'Left corner': [10, 14], 'Left wing': [17, 66], Center: [50, 82], 'Right wing': [83, 66], 'Right corner': [90, 14],
+  'Left mid-range': [24, 34], 'Right mid-range': [76, 34], 'Top of the key': [50, 57], Paint: [50, 27],
+};
+const tone = (z: any) => (!z.attempted ? 'bg-slate-700' : z.made / z.attempted >= 0.5 ? 'bg-[#22c55e] text-slate-950' : 'bg-[#ef4444] text-slate-950');
+---
+
+{block.type === 'table' && (
+  <div class="table-wrap">
+    <table class="whitespace-nowrap tabular-nums">
+      <thead><tr>{block.head.map((c: string) => <th>{c}</th>)}</tr></thead>
+      <tbody>
+        {block.rows.map((row: string[]) => (
+          <tr class:list={{ 'font-bold': total(row[0]) }}>{row.map((c) => <td>{c}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+{block.type === 'bars' && (
+  <div class="vs is-in">
+    <p class="vs-label">{block.title}</p>
+    {block.items.map((item: any) => (
+      <div class="mt-3">
+        <p class="text-sm font-semibold text-slate-900">{item.label}</p>
+        {item.values.map((v: number, i: number) => (
+          <div class:list={['vs-row vs-lead', i === 0 ? 'vs-a' : 'vs-b']}>
+            <span class="vs-name">{block.series[i]}</span>
+            <span class="vs-track"><span class="vs-bar" style={`--w:${(v / max) * 100}%`}></span></span>
+            <span class="vs-val">{Math.round(v)}{block.suffix}</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+)}
+
+{block.type === 'donut' && (
+  <div class="vs">
+    <p class="vs-label">{block.title}</p>
+    <div class="flex flex-wrap items-center justify-center gap-8 py-3">
+      <div class="h-44 w-44 rounded-full [mask:radial-gradient(circle,transparent_45%,#000_46%)]" style={`background:conic-gradient(var(--color-brand-600) ${share(block.items[0].value)}%, #0f172a 0)`}></div>
+      <div>
+        {block.items.map((item: any, i: number) => (
+          <p class="flex items-center gap-2 font-semibold">
+            <span class:list={['h-3 w-3', i === 0 ? 'bg-brand-600' : 'bg-slate-900']}></span>
+            {item.label}: {share(item.value)}%
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+
+{block.type === 'shotmap' && (
+  <figure>
+    <figcaption class="kicker">{block.title}</figcaption>
+    <div class="relative mx-auto aspect-[5/4] max-w-xl overflow-hidden rounded-lg bg-slate-950 text-white">
+      <svg class="absolute inset-0 h-full w-full text-brand-600 opacity-60" viewBox="0 0 500 400" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M95 0V100C115 260 185 300 250 300S385 260 405 100V0" />
+        <path d="M175 0V165H325V0M215 25H285" />
+        <circle cx="250" cy="42" r="12" />
+        <circle cx="250" cy="165" r="45" />
+      </svg>
+      {block.zones.map((z: any) => spots[z.label] && (
+        <span
+          class:list={['absolute -translate-x-1/2 -translate-y-1/2 rounded px-2 py-1 font-display text-sm font-bold', tone(z)]}
+          style={`left:${spots[z.label][0]}%;top:${spots[z.label][1]}%`}
+          title={z.label}
+          aria-label={`${z.label}: ${z.made} of ${z.attempted}`}
+        >{z.made}/{z.attempted}</span>
+      ))}
+    </div>
+  </figure>
+)}

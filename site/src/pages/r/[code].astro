@@ -1,0 +1,45 @@
+---
+// Local first version. Data is a JSON file per report; the Excel parser will write it later.
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import ReportBlock from '../../components/ReportBlock.astro';
+
+export function getStaticPaths() {
+  const files = import.meta.glob<any>('../../content/reports/*.json', { eager: true, import: 'default' });
+  return Object.entries(files).map(([path, report]) => ({
+    params: { code: path.split('/').pop()!.replace('.json', '') },
+    props: { report },
+  }));
+}
+
+const { report } = Astro.props;
+const [a, b] = report.teams;
+const title = `${a.name} ${report.versus} ${b.name}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title={`${title} | ${report.eyebrow}`} noindex>
+  <header class="border-b border-slate-200 px-6 py-4"><Logo /></header>
+  <main>
+    <section class="band-dark">
+      <div class="mx-auto max-w-5xl px-6 py-14 md:py-20">
+        <h1 class="hero-title font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">{title}</h1>
+        <p class="kicker kicker-dark mt-4">{report.eyebrow}</p>
+        <p class="font-display text-5xl font-extrabold text-brand-600">{a.points} : {b.points}</p>
+        <a class="btn btn-primary mt-6" href={`${base}${report.pdf}`} download>{report.download}</a>
+      </div>
+    </section>
+    <div class="prose-content mx-auto max-w-5xl px-6 py-12 text-slate-700">
+      <article class="[&>h2:first-child]:!mt-0">
+        {report.teams.flatMap((team: any) =>
+          team.sections.map((section: any) => (
+            <>
+              <h2>{section.title}</h2>
+              {section.blocks.map((block: any) => <ReportBlock block={block} />)}
+            </>
+          )),
+        )}
+      </article>
+    </div>
+  </main>
+</Layout>

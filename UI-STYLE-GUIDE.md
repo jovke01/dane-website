@@ -70,6 +70,14 @@ Bottom rule: `h-1.5` gradient `brand-700` to `brand-600` to transparent.
 Title: display 800, `md:text-6xl`, animation `hero-title`. Eyebrow `.kicker` sits under the title.
 Proof line: split into `.chip` items.
 
+## Report page (`/r/<code>`)
+
+Private client page: logo-only header, `noindex`, `.band-dark` hero with
+score. Body reuses `.prose-content > article` for numbered section titles.
+Blocks live in `site/src/components/ReportBlock.astro`: scrollable table,
+`.vs` bars, donut (orange and slate), and a dark shot map with made/attempted
+tiles (green 50% or more, red below, slate for no attempts).
+
 ## Motion
 
 - Reveal on scroll: rise 24px, `0.7s`, `cubic-bezier(.2,.8,.2,1)`.
