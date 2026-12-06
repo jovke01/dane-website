@@ -72,7 +72,9 @@ Proof line: split into `.chip` items.
 
 ## Report page (`/r/<code>`)
 
-Private client page: logo-only header, `noindex`, `.band-dark` hero with
+Private client page: its own sticky bar (logo, club or player name, download),
+blog `.toc-list` contents (sidebar, or dropdown on mobile), floating
+"back to start" button, `noindex`, `.band-dark` hero with
 score. Body reuses `.prose-content > article` for numbered section titles.
 Blocks live in `site/src/components/ReportBlock.astro`: scrollable table,
 `.vs` bars, donut (orange and slate), and a dark shot map with made/attempted

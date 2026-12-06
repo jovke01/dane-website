@@ -16,10 +16,21 @@ const { report } = Astro.props;
 const [a, b] = report.teams;
 const title = `${a.name} ${report.versus} ${b.name}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const sections = report.teams
+  .flatMap((team: any) => team.sections)
+  .map((s: any, i: number) => ({ ...s, id: `section-${i + 1}`, num: String(i + 1).padStart(2, '0') }));
 ---
 
 <Layout title={`${title} | ${report.eyebrow}`} noindex>
-  <header class="border-b border-slate-200 px-6 py-4"><Logo /></header>
+  <header class="sticky top-0 z-50 h-[65px] border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-6">
+      <div class="flex min-w-0 items-center gap-4">
+        <Logo class="hidden sm:inline" />
+        <span class="truncate font-display text-lg font-bold sm:border-l sm:border-slate-200 sm:pl-4">{report.client}</span>
+      </div>
+      <a class="btn btn-primary shrink-0 !px-4 !py-2 !text-sm" href={`${base}${report.pdf}`} download>{report.download}</a>
+    </div>
+  </header>
   <main>
     <section class="band-dark">
       <div class="mx-auto max-w-5xl px-6 py-14 md:py-20">
@@ -29,17 +40,52 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <a class="btn btn-primary mt-6" href={`${base}${report.pdf}`} download>{report.download}</a>
       </div>
     </section>
-    <div class="prose-content mx-auto max-w-5xl px-6 py-12 text-slate-700">
-      <article class="[&>h2:first-child]:!mt-0">
-        {report.teams.flatMap((team: any) =>
-          team.sections.map((section: any) => (
+    <details class="toc-mobile sticky top-[65px] z-40 border-b border-slate-200 bg-white lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-6 py-3 text-sm font-semibold text-slate-900">
+        <span>{report.contents}</span><span aria-hidden="true">▾</span>
+      </summary>
+      <ol class="toc-list max-h-[60vh] overflow-y-auto border-t border-slate-100 px-6 py-3">
+        {sections.map((s: any) => (
+          <li><a href={`#${s.id}`} data-toc-link={s.id}><span class="toc-num">{s.num}</span><span>{s.title}</span></a></li>
+        ))}
+      </ol>
+    </details>
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside class="hidden lg:block">
+        <nav class="sticky top-24" aria-label={report.contents}>
+          <p class="kicker">{report.contents}</p>
+          <ol class="toc-list">
+            {sections.map((s: any) => (
+              <li><a href={`#${s.id}`} data-toc-link={s.id}><span class="toc-num">{s.num}</span><span>{s.title}</span></a></li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+      <div class="prose-content min-w-0 text-slate-700">
+        <article class="[&>h2:first-child]:!mt-0">
+          {sections.map((section: any) => (
             <>
-              <h2>{section.title}</h2>
+              <h2 id={section.id}>{section.title}</h2>
               {section.blocks.map((block: any) => <ReportBlock block={block} />)}
             </>
-          )),
-        )}
-      </article>
+          ))}
+        </article>
+      </div>
     </div>
+    <a id="to-start" href="#top" class="btn btn-dark invisible fixed bottom-4 right-4 z-40 !px-4 !py-2 !text-sm">↑ {report.toTop}</a>
   </main>
 </Layout>
+
+<script>
+  const heads = [...document.querySelectorAll<HTMLElement>('.prose-content h2[id]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const toStart = document.getElementById('to-start');
+  const onScroll = () => {
+    const active = heads.filter((h) => h.getBoundingClientRect().top <= 200).pop()?.id;
+    links.forEach((a) => a.classList.toggle('is-active', a.dataset.tocLink === active));
+    toStart?.classList.toggle('invisible', scrollY < 600);
+  };
+  links.forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
