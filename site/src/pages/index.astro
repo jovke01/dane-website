@@ -108,8 +108,32 @@ const pdfHref = `${base}/report/sample-match-report.pdf`;
       </ol>
     </Section>
 
+    <!-- 5b. Sample report -->
+    <Section id="report" title={c.report.title} subtitle={c.report.subtitle}>
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <figure class="mx-auto w-full max-w-md">
+          <a href={pdfHref} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-slate-300 shadow-[0_10px_30px_-12px_rgb(15_23_42/0.35)] transition-transform duration-300 hover:-translate-y-1">
+            <img src={`${base}/report/bulls-box-score.jpg`} alt={c.report.previewAlt} width="1200" height="1440" loading="lazy" class="h-auto w-full" />
+          </a>
+          <figcaption class="chip mt-4">{c.report.previewCaption}</figcaption>
+        </figure>
+        <div>
+          <h3 class="card-title">{c.report.listTitle}</h3>
+          <ul class="check-list mt-4 text-slate-700">
+            {c.report.list.map((t) => <li>{t}</li>)}
+          </ul>
+          <div class="mt-8 flex flex-col items-start gap-3">
+            <a href={pdfHref} target="_blank" rel="noopener" class="btn btn-primary">{c.report.pdfButton}</a>
+            <a href={`${base}/blog/sample-report-deep-dive`} class="btn btn-ghost">{c.report.blogButton}</a>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">{c.report.pdfNote}</p>
+          <div class="callout mt-6"><div class="callout-body"><p>{c.report.blogText}</p></div></div>
+        </div>
+      </div>
+    </Section>
+
     <!-- 3b. Experience -->
-    <Section id="experience" title={c.experience.title} subtitle={c.experience.subtitle}>
+    <Section id="experience" title={c.experience.title} subtitle={c.experience.subtitle} tone="soft">
       <div class="stat-grid" data-reveal style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
         {c.experience.stats.map((st) => (
           <div class="stat">
@@ -124,7 +148,7 @@ const pdfHref = `${base}/report/sample-match-report.pdf`;
     </Section>
 
     <!-- 4. Requirements -->
-    <Section title={c.requirements.title} subtitle={c.requirements.subtitle} tone="soft">
+    <Section title={c.requirements.title} subtitle={c.requirements.subtitle}>
       <div class="grid gap-6 md:grid-cols-2">
         <div class="card">
           <h3 class="card-title">{c.requirements.listTitle}</h3>
@@ -150,7 +174,7 @@ const pdfHref = `${base}/report/sample-match-report.pdf`;
     </Section>
 
     <!-- 5. Services -->
-    <Section id="services" title={c.services.title}>
+    <Section id="services" title={c.services.title} tone="soft">
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {c.services.items.map((f) => (
           <li class="card">
@@ -166,30 +190,6 @@ const pdfHref = `${base}/report/sample-match-report.pdf`;
         <div class="callout-body">
           <p class="callout-title">{c.services.extra.title}</p>
           <p>{c.services.extra.text}</p>
-        </div>
-      </div>
-    </Section>
-
-    <!-- 5b. Sample report -->
-    <Section id="report" title={c.report.title} subtitle={c.report.subtitle} tone="soft">
-      <div class="grid items-center gap-10 lg:grid-cols-2">
-        <figure class="mx-auto w-full max-w-md">
-          <a href={pdfHref} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-slate-300 shadow-[0_10px_30px_-12px_rgb(15_23_42/0.35)] transition-transform duration-300 hover:-translate-y-1">
-            <img src={`${base}/report/bulls-box-score.jpg`} alt={c.report.previewAlt} width="1200" height="1440" loading="lazy" class="h-auto w-full" />
-          </a>
-          <figcaption class="chip mt-4">{c.report.previewCaption}</figcaption>
-        </figure>
-        <div>
-          <h3 class="card-title">{c.report.listTitle}</h3>
-          <ul class="check-list mt-4 text-slate-700">
-            {c.report.list.map((t) => <li>{t}</li>)}
-          </ul>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={pdfHref} target="_blank" rel="noopener" class="btn btn-primary">{c.report.pdfButton}</a>
-            <a href={`${base}/blog/sample-report-deep-dive`} class="btn btn-ghost">{c.report.blogButton}</a>
-          </div>
-          <p class="mt-3 text-sm text-slate-500">{c.report.pdfNote}</p>
-          <div class="callout mt-6"><div class="callout-body"><p>{c.report.blogText}</p></div></div>
         </div>
       </div>
     </Section>
