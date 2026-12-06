@@ -48,7 +48,7 @@ Do not add new colors. Do not use blue or purple.
 
 | Class | What | Source in blog |
 |---|---|---|
-| `.sec-head` | Section header. Auto number `01`, `02`... in orange display type. Slate top rule with short orange cap. | Article `h2` |
+| `.sec-head` | Section header. Slate top rule with short orange cap. | Article `h2` |
 | `.kicker` | Mono uppercase orange eyebrow | `.it-eyebrow` |
 | `.btn`, `.btn-primary`, `.btn-ghost`, `.btn-dark` | Buttons. Radius `0.25rem`. Bold. | Sidebar CTA |
 | `.stat`, `.stat-good`, `.stat-bad`, `.stat-grid` | Dark stat card with 4px top bar and big number. Hover lifts and tilts. | Stat cards |
@@ -58,6 +58,7 @@ Do not add new colors. Do not use blue or purple.
 | `.callout`, `.callout-warning`, `.callout-coach` | Left bar callout. Orange tint, yellow, or dark. | Callouts |
 | `.chip` | Small mono uppercase tag | `.h2-ref` |
 | `.check-list` | List with orange dot bullets | `ul > li::before` |
+| `.check-list.check-list-box` | Same list with ticked orange checkbox squares instead of dots | `ul > li::before` |
 | `.band-dark` | Full-width dark band with orange gradient rule at the bottom | Hero bottom rule |
 | `.court-art` | Court line art, orange, low opacity, slow drift | Hero svg |
 | `[data-reveal]` | Fade and rise on scroll. Needs the reveal script. | Article blocks |
@@ -66,7 +67,7 @@ Do not add new colors. Do not use blue or purple.
 
 Dark (`bg-slate-950 text-white`). Court svg at right, orange, opacity `.25`.
 Bottom rule: `h-1.5` gradient `brand-700` to `brand-600` to transparent.
-Eyebrow: `.kicker`. Title: display 800, `md:text-6xl`, animation `hero-title`.
+Title: display 800, `md:text-6xl`, animation `hero-title`. Eyebrow `.kicker` sits under the title.
 Proof line: split into `.chip` items.
 
 ## Motion

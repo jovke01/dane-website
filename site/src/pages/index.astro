@@ -19,9 +19,9 @@ const savings = (price: string, oldPrice: string) => {
   return { percent: Math.round(((was - now) / was) * 100), amount: was - now };
 };
 
+const promiseIcons = ['clock', 'trust'];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pdfHref = `${base}/report/sample-match-report.pdf`;
-const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
 ---
 
 <Layout title={site.pageTitle} description={site.pageDescription}>
@@ -30,7 +30,7 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
     <!-- 1. Hero -->
     <section class="band-dark">
       <svg
-        class="court-art pointer-events-none absolute -right-20 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 text-brand-600 opacity-25 md:-right-10 md:h-[40rem] md:w-[40rem]"
+        class="court-art pointer-events-none absolute -right-20 top-[65%] h-[28rem] w-[28rem] text-brand-600 opacity-30 md:-right-10 md:h-[40rem] md:w-[40rem]"
         viewBox="0 0 64 64"
         fill="none"
         stroke="currentColor"
@@ -56,14 +56,11 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
         <path d="M35 34l3 3 2-4" />
       </svg>
       <div class="relative mx-auto max-w-6xl px-6 py-20 md:py-32">
+        <h1 class="hero-title mb-8 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">{c.hero.title}</h1>
         <p class="kicker kicker-dark max-w-2xl">{c.hero.eyebrow}</p>
-        <h1 class="hero-title mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">{c.hero.title}</h1>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row">
           <a href="#contact" class="btn btn-primary">{c.hero.primaryButton}</a>
           <a href="#packages" class="btn btn-ghost-dark">{c.hero.secondaryButton}</a>
-        </div>
-        <div class="proof mt-12">
-          {proof.map((t) => <div>{t}</div>)}
         </div>
       </div>
     </section>
@@ -111,8 +108,32 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
       </ol>
     </Section>
 
+    <!-- 5b. Sample report -->
+    <Section id="report" title={c.report.title} subtitle={c.report.subtitle}>
+      <div class="grid items-center gap-10 lg:grid-cols-[24rem_1fr] lg:gap-16">
+        <figure class="w-full max-w-md lg:max-w-none">
+          <a href={pdfHref} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-slate-300 shadow-[0_10px_30px_-12px_rgb(15_23_42/0.35)] transition-transform duration-300 hover:-translate-y-1">
+            <img src={`${base}/report/bulls-box-score.jpg`} alt={c.report.previewAlt} width="1200" height="1440" loading="lazy" class="h-auto w-full" />
+          </a>
+          <figcaption class="chip mt-4">{c.report.previewCaption}</figcaption>
+        </figure>
+        <div>
+          <h3 class="card-title">{c.report.listTitle}</h3>
+          <ul class="check-list check-list-box mt-4 text-slate-700">
+            {c.report.list.map((t) => <li>{t}</li>)}
+          </ul>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <a href={pdfHref} target="_blank" rel="noopener" class="btn btn-primary text-center">{c.report.pdfButton}</a>
+            <a href={`${base}/blog/sample-report-deep-dive`} class="btn btn-ghost whitespace-pre-line text-center">{c.report.blogButton}</a>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">{c.report.pdfNote}</p>
+          <div class="callout mt-6"><div class="callout-body"><p>{c.report.blogText}</p></div></div>
+        </div>
+      </div>
+    </Section>
+
     <!-- 3b. Experience -->
-    <Section id="experience" title={c.experience.title} subtitle={c.experience.subtitle}>
+    <Section id="experience" title={c.experience.title} subtitle={c.experience.subtitle} tone="soft">
       <div class="stat-grid" data-reveal style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))">
         {c.experience.stats.map((st) => (
           <div class="stat">
@@ -127,7 +148,7 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
     </Section>
 
     <!-- 4. Requirements -->
-    <Section title={c.requirements.title} subtitle={c.requirements.subtitle} tone="soft">
+    <Section title={c.requirements.title} subtitle={c.requirements.subtitle}>
       <div class="grid gap-6 md:grid-cols-2">
         <div class="card">
           <h3 class="card-title">{c.requirements.listTitle}</h3>
@@ -153,7 +174,7 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
     </Section>
 
     <!-- 5. Services -->
-    <Section id="services" title={c.services.title}>
+    <Section id="services" title={c.services.title} tone="soft">
       <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {c.services.items.map((f) => (
           <li class="card">
@@ -169,30 +190,6 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
         <div class="callout-body">
           <p class="callout-title">{c.services.extra.title}</p>
           <p>{c.services.extra.text}</p>
-        </div>
-      </div>
-    </Section>
-
-    <!-- 5b. Sample report -->
-    <Section id="report" title={c.report.title} subtitle={c.report.subtitle} tone="soft">
-      <div class="grid items-center gap-10 lg:grid-cols-2">
-        <figure class="mx-auto w-full max-w-md">
-          <a href={pdfHref} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-slate-300 shadow-[0_10px_30px_-12px_rgb(15_23_42/0.35)] transition-transform duration-300 hover:-translate-y-1">
-            <img src={`${base}/report/bulls-box-score.jpg`} alt={c.report.previewAlt} width="1200" height="1440" loading="lazy" class="h-auto w-full" />
-          </a>
-          <figcaption class="chip mt-4">{c.report.previewCaption}</figcaption>
-        </figure>
-        <div>
-          <h3 class="card-title">{c.report.listTitle}</h3>
-          <ul class="check-list mt-4 text-slate-700">
-            {c.report.list.map((t) => <li>{t}</li>)}
-          </ul>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={pdfHref} target="_blank" rel="noopener" class="btn btn-primary">{c.report.pdfButton}</a>
-            <a href={`${base}/blog/sample-report-deep-dive`} class="btn btn-ghost">{c.report.blogButton}</a>
-          </div>
-          <p class="mt-3 text-sm text-slate-500">{c.report.pdfNote}</p>
-          <div class="callout mt-6"><div class="callout-body"><p>{c.report.blogText}</p></div></div>
         </div>
       </div>
     </Section>
@@ -252,17 +249,19 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
 
     <!-- 7. Guarantee band -->
     <section class="band-dark">
-      <div class="relative mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2 md:items-center md:py-28">
+      <div class="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div data-reveal>
-          <p class="kicker kicker-dark">{c.promise.points.length} promises</p>
-          <h2 class="font-display text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">{c.promise.title}</h2>
-          <p class="mt-5 text-lg text-slate-300" set:html={rich(c.promise.intro, 'text-white')} />
-          <p class="mt-4 text-slate-400">{c.promise.body}</p>
+          <h2 class="font-display text-2xl font-bold leading-tight tracking-tight text-slate-300 md:text-3xl">{c.promise.title}</h2>
+          <p class="mt-8 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white md:text-6xl">
+            {c.promise.lead} <span class="text-brand-600">{c.promise.leadAccent}</span>
+          </p>
+          <p class="mt-8 text-lg text-slate-300" set:html={rich(c.promise.intro, 'text-white')} />
+          <p class="mt-3 text-slate-400">{c.promise.body}</p>
         </div>
-        <ol class="stat-grid" data-reveal style="grid-template-columns:1fr">
+        <ol class="stat-grid mt-12" data-reveal style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))">
           {c.promise.points.map((t, i) => (
-            <li class="stat flex-row items-center gap-4" style="background:#0f172a">
-              <span class="stat-value" style="font-size:2rem">{String(i + 1).padStart(2, '0')}</span>
+            <li class="stat items-center text-left" style="background:#0f172a;flex-direction:row;gap:1.75rem">
+              <Icon name={promiseIcons[i] ?? 'trust'} />
               <span class="stat-label" style="font-size:1rem">{t}</span>
             </li>
           ))}
@@ -275,9 +274,11 @@ const proof = c.hero.proof.split('·').map((t) => t.trim()).filter(Boolean);
       <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {c.steps.items.map((s, i) => (
           <li class="card card-top">
-            <span class="step-big">{String(i + 1).padStart(2, '0')}</span>
-            <p class="step-label mt-3">{c.steps.stepLabel} {i + 1}</p>
-            <h3 class="card-title mt-1">{s.title}</h3>
+            <div class="flex items-baseline gap-3">
+              <span class="step-big">{String(i + 1).padStart(2, '0')}</span>
+              <p class="step-label">{c.steps.stepLabel}</p>
+            </div>
+            <h3 class="card-title mt-3">{s.title}</h3>
             <p class="card-body text-sm">{s.text}</p>
           </li>
         ))}

@@ -3,8 +3,7 @@
     "eyebrow": "Basketball analysis: keep your energy on the court, not in the data.",
     "title": "Your personal basketball analyst, on time.",
     "primaryButton": "Send me your game",
-    "secondaryButton": "See the packages",
-    "proof": "I take only a few clients · 12 years playing, 6 coaching basketball · Full analysis in a few days"
+    "secondaryButton": "See the packages"
   },
   "problem": {
     "title": "Basketball match analysis is not only for professional clubs.",
@@ -147,7 +146,7 @@
     ],
     "pdfButton": "Download the sample PDF",
     "pdfNote": "PDF, 10 pages, about 0.6 MB. Sample data from a two-quarter game.",
-    "blogButton": "Read the deep dive: how to read this report",
+    "blogButton": "Read the deep dive:\nhow to read this report",
     "blogText": "New to match analysis? The deep dive walks through the sample report page by page and shows what a coach can take from it."
   },
   "packages": {
@@ -228,10 +227,11 @@
   },
   "promise": {
     "title": "Value you can use. Delivered on time.",
-    "intro": "**I take only a few clients, so I can focus on you.** You get analysis you can use before the next game. **Your personal analyst, on time.**",
-    "body": "The price is fixed and listed, so there is nothing to negotiate and no surprises. If I cannot deliver on time, I tell you before the deadline, not after.",
+    "lead": "You get analysis you can use before the next game.",
+    "leadAccent": "Your personal analyst, on time.",
+    "intro": "**I take only a few clients, so I can focus on you.**",
+    "body": "If I cannot deliver on time, I tell you before the deadline, not after.",
     "points": [
-      "The price on this page never changes.",
       "The analysis arrives when we agreed.",
       "I take few clients, so you get my full focus."
     ]

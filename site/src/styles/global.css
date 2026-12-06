@@ -335,10 +335,6 @@ html {
 .sections { counter-reset: sec; }
 .sec { position: relative; }
 .sec-head { counter-increment: sec; position: relative; max-width: 48rem; padding-top: 1.25rem; border-top: 4px solid #0f172a; }
-.sec-head::before {
-  content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 0.25rem; font-family: var(--font-display);
-  font-size: 4rem; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; color: var(--color-brand-700);
-}
 .sec-head::after { content: ""; position: absolute; top: -4px; left: 0; width: 4.5rem; height: 4px; background: var(--color-brand-700); }
 .sec-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #0f172a; white-space: break-spaces; }
 .sec-sub { margin-top: 1rem; font-size: 1.125rem; line-height: 1.7; color: #475569; white-space: pre-line; }
@@ -369,6 +365,13 @@ html {
 .check-list > li { position: relative; padding-left: 1.6rem; }
 .check-list > li + li { margin-top: 0.6rem; }
 .check-list > li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.6rem; height: 0.6rem; border-radius: 9999px; background: var(--color-brand-600); }
+/* Checkbox variant: ticked square instead of a dot */
+.check-list-box > li { padding-left: 2rem; }
+.check-list-box > li::before {
+  top: 0.2em; width: 1.2rem; height: 1.2rem; border-radius: 0.25rem; background-color: var(--color-brand-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  background-size: 80%; background-position: center; background-repeat: no-repeat;
+}
 
 /* Dark band with orange rule */
 .band-dark { position: relative; overflow: hidden; background: #020617; color: #fff; }
@@ -395,8 +398,8 @@ html {
 .save-badge { display: inline-flex; width: fit-content; padding: 0.25rem 0.7rem; border-radius: 0.25rem; background: #052e16; color: #4ade80; font-size: 0.8rem; font-weight: 700; }
 
 /* Step label */
-.step-label { font-family: var(--font-logo); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-brand-700); }
-.step-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #e2e8f0; }
+.step-label { font-family: var(--font-logo); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #475569; }
+.step-big { font-family: var(--font-display); font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--color-brand-700); }
 
 /* FAQ */
 .faq details { border-top: 1px solid #e2e8f0; }
