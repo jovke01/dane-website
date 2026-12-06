@@ -1,0 +1,114 @@
+---
+// Local first version. Data is a JSON file per report; the Excel parser will write it later.
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import ReportBlock from '../../components/ReportBlock.astro';
+
+export function getStaticPaths() {
+  const files = import.meta.glob<any>('../../content/reports/*.json', { eager: true, import: 'default' });
+  return Object.entries(files).map(([path, report]) => ({
+    params: { code: path.split('/').pop()!.replace('.json', '') },
+    props: { report },
+  }));
+}
+
+const { report } = Astro.props;
+const [a, b] = report.teams;
+const title = `${a.name} ${report.versus} ${b.name}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const sections = report.teams
+  .flatMap((team: any) => team.sections)
+  .map((s: any, i: number) => ({ ...s, id: `section-${i + 1}`, num: String(i + 1).padStart(2, '0') }));
+// A donut shares one desktop row with the chart before it.
+const rows = (blocks: any[]) =>
+  blocks.reduce((out: any[][], b) => (b.type === 'donut' && out.length ? out.at(-1)!.push(b) : out.push([b]), out), []);
+---
+
+<Layout title={`${title} | ${report.eyebrow}`} noindex>
+  <div id="report-nav" class="invisible fixed inset-x-0 top-0 z-50 h-[65px] -translate-y-full bg-slate-950 text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="flex min-w-0 items-center gap-4">
+        <Logo class="hidden !text-white md:inline" />
+        <div class="min-w-0 md:border-l md:border-slate-700 md:pl-4">
+          <p class="truncate font-display text-base font-extrabold leading-tight sm:text-xl">{title}</p>
+          <p class="kicker kicker-dark !mb-0 truncate">{report.eyebrow}</p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-3 sm:gap-5">
+        <p class="whitespace-nowrap font-display text-lg font-extrabold text-brand-600 sm:text-2xl">{a.points} : {b.points}</p>
+        <a class="btn btn-primary !px-3 !py-2 !text-sm" href={`${base}${report.pdf}`} download>{report.download}</a>
+      </div>
+    </div>
+    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-700 via-brand-600 to-transparent"></div>
+  </div>
+  <header class="border-b border-slate-200 px-6 py-4"><Logo /></header>
+  <main>
+    <section id="report-hero" class="band-dark">
+      <div class="mx-auto max-w-7xl px-6 py-14 md:py-20">
+        <h1 class="hero-title font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">{title}</h1>
+        <p class="kicker kicker-dark mt-4">{report.eyebrow}</p>
+        <p class="font-display text-5xl font-extrabold text-brand-600">{a.points} : {b.points}</p>
+        <a class="btn btn-primary mt-6" href={`${base}${report.pdf}`} download>{report.download}</a>
+      </div>
+    </section>
+    <details class="toc-mobile sticky top-[65px] z-40 border-b border-slate-200 bg-white lg:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between px-6 py-3 text-sm font-semibold text-slate-900">
+        <span>{report.contents}</span><span aria-hidden="true">▾</span>
+      </summary>
+      <ol class="toc-list max-h-[60vh] overflow-y-auto border-t border-slate-100 px-6 py-3">
+        {sections.map((s: any) => (
+          <li><a href={`#${s.id}`} data-toc-link={s.id}><span class="toc-num">{s.num}</span><span>{s.title}</span></a></li>
+        ))}
+      </ol>
+    </details>
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside class="hidden lg:block">
+        <nav class="sticky top-24" aria-label={report.contents}>
+          <p class="kicker">{report.contents}</p>
+          <ol class="toc-list">
+            {sections.map((s: any) => (
+              <li><a href={`#${s.id}`} data-toc-link={s.id}><span class="toc-num">{s.num}</span><span>{s.title}</span></a></li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+      <div class="prose-content min-w-0 text-slate-700">
+        <article class="[&>h2:first-child]:!mt-0">
+          {sections.map((section: any) => (
+            <>
+              <h2 id={section.id}>{section.title}</h2>
+              {rows(section.blocks).map((row: any[]) =>
+                row.length > 1 ? (
+                  <div class="grid items-start gap-4 lg:grid-cols-2">{row.map((block) => <ReportBlock block={block} />)}</div>
+                ) : (
+                  <ReportBlock block={row[0]} />
+                ),
+              )}
+            </>
+          ))}
+        </article>
+      </div>
+    </div>
+    <a id="to-start" href="#top" class="btn btn-dark invisible fixed bottom-4 right-4 z-40 !px-4 !py-2 !text-sm">↑ {report.toTop}</a>
+  </main>
+</Layout>
+
+<script>
+  const heads = [...document.querySelectorAll<HTMLElement>('.prose-content h2[id]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const toStart = document.getElementById('to-start');
+  const nav = document.getElementById('report-nav');
+  const hero = document.getElementById('report-hero');
+  const onScroll = () => {
+    const past = (hero?.getBoundingClientRect().bottom ?? 0) <= 0;
+    nav?.classList.toggle('invisible', !past);
+    nav?.classList.toggle('-translate-y-full', !past);
+    nav?.classList.toggle('opacity-0', !past);
+    const active = heads.filter((h) => h.getBoundingClientRect().top <= 200).pop()?.id;
+    links.forEach((a) => a.classList.toggle('is-active', a.dataset.tocLink === active));
+    toStart?.classList.toggle('invisible', scrollY < 600);
+  };
+  links.forEach((a) => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
