@@ -22,18 +22,26 @@ const sections = report.teams
 ---
 
 <Layout title={`${title} | ${report.eyebrow}`} noindex>
-  <header class="sticky top-0 z-50 h-[65px] border-b border-slate-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-6">
+  <div id="report-nav" class="invisible fixed inset-x-0 top-0 z-50 h-[65px] -translate-y-full bg-slate-950 text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none">
+    <div class="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
       <div class="flex min-w-0 items-center gap-4">
-        <Logo class="hidden sm:inline" />
-        <span class="truncate font-display text-lg font-bold sm:border-l sm:border-slate-200 sm:pl-4">{report.client}</span>
+        <Logo class="hidden !text-white md:inline" />
+        <div class="min-w-0 md:border-l md:border-slate-700 md:pl-4">
+          <p class="truncate font-display text-base font-extrabold leading-tight sm:text-xl">{title}</p>
+          <p class="kicker kicker-dark !mb-0 truncate">{report.eyebrow}</p>
+        </div>
       </div>
-      <a class="btn btn-primary shrink-0 !px-4 !py-2 !text-sm" href={`${base}${report.pdf}`} download>{report.download}</a>
+      <div class="flex shrink-0 items-center gap-3 sm:gap-5">
+        <p class="whitespace-nowrap font-display text-lg font-extrabold text-brand-600 sm:text-2xl">{a.points} : {b.points}</p>
+        <a class="btn btn-primary !px-3 !py-2 !text-sm" href={`${base}${report.pdf}`} download>{report.download}</a>
+      </div>
     </div>
-  </header>
+    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-700 via-brand-600 to-transparent"></div>
+  </div>
+  <header class="border-b border-slate-200 px-6 py-4"><Logo /></header>
   <main>
-    <section class="band-dark">
-      <div class="mx-auto max-w-5xl px-6 py-14 md:py-20">
+    <section id="report-hero" class="band-dark">
+      <div class="mx-auto max-w-7xl px-6 py-14 md:py-20">
         <h1 class="hero-title font-display text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">{title}</h1>
         <p class="kicker kicker-dark mt-4">{report.eyebrow}</p>
         <p class="font-display text-5xl font-extrabold text-brand-600">{a.points} : {b.points}</p>
@@ -80,7 +88,13 @@ const sections = report.teams
   const heads = [...document.querySelectorAll<HTMLElement>('.prose-content h2[id]')];
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
   const toStart = document.getElementById('to-start');
+  const nav = document.getElementById('report-nav');
+  const hero = document.getElementById('report-hero');
   const onScroll = () => {
+    const past = (hero?.getBoundingClientRect().bottom ?? 0) <= 0;
+    nav?.classList.toggle('invisible', !past);
+    nav?.classList.toggle('-translate-y-full', !past);
+    nav?.classList.toggle('opacity-0', !past);
     const active = heads.filter((h) => h.getBoundingClientRect().top <= 200).pop()?.id;
     links.forEach((a) => a.classList.toggle('is-active', a.dataset.tocLink === active));
     toStart?.classList.toggle('invisible', scrollY < 600);
