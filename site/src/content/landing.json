@@ -132,6 +132,24 @@
       "text": "[Which package includes it. Confirm or delete.]"
     }
   },
+  "report": {
+    "title": "See what you get: a real sample report",
+    "subtitle": "This is the PDF you receive after every match. Open it, read it, and see if it is useful for your team.",
+    "previewAlt": "First page of the sample match report: team box score tables",
+    "previewCaption": "Sample report, page 1 of 10: full box score for one team.",
+    "listTitle": "Inside every report",
+    "list": [
+      "Box score per player and for the team, quarter by quarter",
+      "Shot map: where the shots came from and where they went in",
+      "Shots by play type: transition, pick and roll, isolation, post up, spot up, cut, off screen",
+      "Clear charts, one set per team",
+      "Notes with what to train next"
+    ],
+    "pdfButton": "Download the sample PDF",
+    "pdfNote": "PDF, 10 pages, about 0.6 MB. Sample data from a two-quarter game.",
+    "blogButton": "Read the deep dive: how to read this report",
+    "blogText": "New to match analysis? The deep dive walks through the sample report page by page and shows what a coach can take from it."
+  },
   "packages": {
     "title": "Choose your analysis",
     "subtitle": "For clubs and for individual players. Fixed price, no surprises.",

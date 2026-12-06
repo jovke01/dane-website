@@ -19,6 +19,8 @@ const savings = (price: string, oldPrice: string) => {
   return { percent: Math.round(((was - now) / was) * 100), amount: was - now };
 };
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pdfHref = `${base}/report/sample-match-report.pdf`;
 const btn = 'inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-semibold transition-colors';
 ---
 
@@ -173,6 +175,32 @@ const btn = 'inline-flex items-center justify-center rounded-lg px-6 py-3 text-b
           <h3 class="font-semibold text-brand-900">{c.services.extra.title}</h3>
         </div>
         <p class="mt-3 text-slate-700">{c.services.extra.text}</p>
+      </div>
+    </Section>
+
+    <!-- 5b. Sample report (PDF + deep-dive article) -->
+    <Section id="report" title={c.report.title} subtitle={c.report.subtitle}>
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <figure class="mx-auto w-full max-w-md">
+          <a href={pdfHref} target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-slate-300 shadow-lg transition-shadow hover:shadow-xl">
+            <img src={`${base}/report/bulls-box-score.jpg`} alt={c.report.previewAlt} width="1200" height="1440" loading="lazy" class="h-auto w-full" />
+          </a>
+          <figcaption class="mt-3 text-center text-sm text-slate-500">{c.report.previewCaption}</figcaption>
+        </figure>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-slate-900">{c.report.listTitle}</h3>
+          <ul class="mt-4 space-y-3 text-slate-700">
+            {c.report.list.map((t) => (
+              <li class="flex gap-3"><span class="font-bold text-brand-700" aria-hidden="true">✓</span>{t}</li>
+            ))}
+          </ul>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={pdfHref} target="_blank" rel="noopener" class:list={[btn, 'bg-brand-700 text-white hover:bg-brand-900']}>{c.report.pdfButton}</a>
+            <a href={`${base}/blog/sample-report-deep-dive`} class:list={[btn, 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50']}>{c.report.blogButton}</a>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">{c.report.pdfNote}</p>
+          <p class="mt-6 rounded-xl border border-brand-600 bg-brand-50 p-5 text-slate-700">{c.report.blogText}</p>
+        </div>
       </div>
     </Section>
 

@@ -109,6 +109,21 @@ export default config({
           },
           { label: '3b. Experience' },
         ),
+        report: fields.object(
+          {
+            title: text('Title', true),
+            subtitle: text('Subtitle', true),
+            previewAlt: text('Preview image: alt text'),
+            previewCaption: text('Preview image: caption'),
+            listTitle: text('List title'),
+            list: strings('What is inside', true),
+            pdfButton: text('PDF button'),
+            pdfNote: text('Note under PDF button', true),
+            blogButton: text('Deep dive button'),
+            blogText: text('Deep dive text', true),
+          },
+          { label: '5b. Sample report' },
+        ),
         requirements: fields.object(
           {
             title: text('Title', true),

@@ -1,0 +1,264 @@
+---
+title: "Inside the sample match report: how to read it, page by page"
+description: "A deep dive into the PDF you receive after every analysis. We read one sample game, Bulls vs Lakers, and show what a coach can take from the numbers."
+date: 2026-12-06
+draft: false
+---
+
+Every analysis I deliver ends in one PDF. It is full of tables, a shot map and charts, and at first glance it can look like a wall of numbers. It is not meant to be read like that.
+
+This article walks through the [sample report](/dane-website/report/sample-match-report.pdf) from start to end. We use one sample game, **Bulls vs Lakers**, and read it the way a coach would: what happened, why, and what to train next.
+
+{% table %}
+* Page
+* What it shows
+---
+* 1 and 6
+* Box score for each team
+---
+* 2 and 7
+* Shot map, shots by position and by value
+---
+* 3 and 8
+* Shots by play type, and the notes box
+---
+* 4, 5, 9 and 10
+* Charts that turn the tables into pictures
+{% /table %}
+
+Pages 1 to 5 are the Bulls. Pages 6 to 10 are the Lakers, with the same layout. One layout for both teams means you can put them side by side.
+
+A note before we start. The sample covers the first half only (Q1 and Q2), so Q3, Q4 and overtime are empty. Small samples also make small numbers look big. A zone with one shot shows 0% or 100%. I flag that where it matters.
+
+## The game in one minute
+
+After two quarters the Lakers lead **25 to 20**.
+
+{% table %}
+* Team
+* Points
+* Field goals
+* Threes
+* Free throws
+* Turnovers
+* Rebounds
+* Assists
+---
+* Bulls
+* 20
+* 7/23 (30%)
+* 0/7
+* 6/7 (86%)
+* 11
+* 11
+* 4
+---
+* Lakers
+* 25
+* 8/20 (40%)
+* 3/12 (25%)
+* 6/11 (55%)
+* 7
+* 9
+* 6
+{% /table %}
+
+The Bulls actually won the rebounding (11 to 9) and shot better from the line. They still trail. Three numbers explain why: they took **3 more shots** and missed more of them, they gave the ball away **4 more times**, and they made **no threes**. Read on and you see where each of these comes from.
+
+## Page 1 and 6: the box score
+
+![The Bulls box score page of the sample report](/dane-website/report/bulls-box-score.jpg)
+
+The box score is four blocks, top to bottom.
+
+**Block 1: scoring detail.** Two-point and three-point attempts, makes and percentages, plus free throws. **EFF** on the left is a single efficiency number per player: positive actions minus negative ones.
+
+**Block 2: shooting quality.** Raw FG% hides a lot. Two numbers fix that:
+
+- **eFG%** gives a three its extra value. A team that shoots many threes looks worse in FG% than it is.
+- **TS%** adds free throws. It is the best single answer to "how well did we score?".
+
+The Bulls: FG 30%, eFG 30%, TS 38%. The Lakers: FG 40%, eFG 48%, TS 50%. The Lakers score more per shot, not only more often.
+
+**Block 3: ball control and rebounds.** Assists, turnovers, rebounds split into offensive and defensive, blocks and steals. The Bulls turned the ball over on **30%** of their possessions. The Lakers: **22%**. At the same time the Bulls had only 4 assists, so most of their baskets were not set up by a pass.
+
+**Block 4: quarter by quarter.** This is where a game tells its story. Each cell reads *attempts/made*, so `15/4 (27%)` means 4 makes on 15 shots.
+
+{% table %}
+* Quarter
+* Bulls FG
+* Bulls TOV
+* Lakers FG
+* Lakers TOV
+---
+* Q1
+* 4/15 (27%)
+* 8
+* 4/15 (27%)
+* 4
+---
+* Q2
+* 3/8 (38%)
+* 3
+* 4/5 (80%)
+* 4
+{% /table %}
+
+Both teams shot 27% in Q1. The Bulls lost the quarter on turnovers (8 against 4). In Q2 the Bulls fixed their turnovers, which dropped from 8 to 3, but the Lakers shot 4 of 5.
+
+### One player stands out
+
+On the Bulls, **Broj 12** scored 10 of the 20 points on 4/9 shooting and 2/2 from the line. He also drew 3 fouls. No one else scored more than 4. When one player is half of your offence, the question for the coach is simple: what happens when he sits, or when the opponent takes him away?
+
+The Lakers are the opposite. Seven players scored, led by **Dugousko** with 7 points on 2/4 from three. That is a team that is harder to guard.
+
+## Page 2 and 7: the shot map
+
+This page answers one question: **where do the shots come from, and where do they go in?**
+
+![Bulls shot map: green zones are hot, red zones are cold, yellow is in between](/dane-website/report/bulls-shot-map.jpg)
+
+Green is good, red is bad and yellow is in the middle. Next to the map are tables by position, by value (twos and threes), and per player and per quarter.
+
+### The Bulls: everything inside, nothing outside
+
+Of 22 shots with a logged location, **15 were in the paint** and they made 7 of them. Outside the paint they were **0 for 7**. Every Bulls basket in this sample came from the paint.
+
+That reads two ways. It is good that the team gets to the rim. It is a problem that the rest of the court is a dead zone. Defenders can sag into the paint and dare the Bulls to shoot, because the answer so far is a miss. The sample shows the Bulls need either a shooter to stretch the floor or a plan to get easier shots from outside.
+
+Careful with the map: the green 100% zones on the Bulls map are a single shot each. They are a hint, not a trend. The paint, with 15 shots, is the number to trust.
+
+### The Lakers: the opposite profile
+
+![Lakers shot map](/dane-website/report/lakers-shot-map.jpg)
+
+The Lakers took about **6 in 10 shots from three** (12 of 20 by the box score). They also took **7 shots from the center zone, all in Q1, and made none**. In Q2 they stopped taking those shots, went to the paint (3 for 3) and the left wing (1 for 1), and shot 4 of 5.
+
+This is one of the most useful things the report can show. Same team, two different quarters, and the shot map tells you which shots were the problem. It does not need a coach to rewatch the video to find it.
+
+*A short note on the numbers: the location tables are a pattern view. Totals can differ by a shot or two from the box score. Use the box score for totals and the map for "where".*
+
+## Page 3 and 8: shots by play type
+
+This is the page I find the most useful for a coach. Instead of asking *where* the shot was taken, it asks **how the shot was created**: transition, pick and roll (P'n'R), isolation (ISO), post up, spot up, cut, or off screen.
+
+![Bulls shots by play type, attempts and efficiency](/dane-website/report/bulls-play-types.jpg)
+
+### The Bulls
+
+{% table %}
+* Play type
+* Attempts
+* Made
+* %
+---
+* Transition
+* 7
+* 4
+* 57%
+---
+* Isolation
+* 5
+* 2
+* 40%
+---
+* Spot up
+* 5
+* 0
+* 0%
+---
+* Pick and roll
+* 2
+* 0
+* 0%
+---
+* Post up
+* 2
+* 0
+* 0%
+---
+* Cut
+* 2
+* 1
+* 50%
+{% /table %}
+
+Group the plays and the picture is very clear. In **transition and on cuts**, the Bulls shot **5 of 9 (56%)**. In the half-court, which means pick and roll, isolation, post up and spot up, they shot **2 of 14 (14%)**.
+
+The Bulls are a good running team and a poor half-court team. Their best offence is the one that starts before the defence is set. For practice, that suggests two things: keep pushing the pace after rebounds and turnovers, and build a simple set that gives the half-court some structure, so it does not turn into isolation. All 5 isolation attempts came from only two players.
+
+### The Lakers
+
+![Lakers shots by play type, attempts and efficiency](/dane-website/report/lakers-play-types.jpg)
+
+{% table %}
+* Play type
+* Attempts
+* Made
+* %
+---
+* Cut
+* 4
+* 4
+* 100%
+---
+* Off screen
+* 1
+* 1
+* 100%
+---
+* Transition
+* 3
+* 1
+* 33%
+---
+* Spot up
+* 9
+* 2
+* 22%
+---
+* Isolation
+* 3
+* 0
+* 0%
+{% /table %}
+
+The Lakers have the opposite story. Their **off-ball movement was perfect: 5 of 5** on cuts and off screens. Their **catch-and-shoot threes were not: 2 of 9** on spot-ups. They get good looks by moving without the ball and waste a lot of possessions by standing and shooting.
+
+Note the volume as well. Spot-up was by far the most used play type (9 of 20 shots), and it was the least effective one. That is the kind of thing that is easy to feel as a coach ("we shoot a lot of open threes") and hard to quantify without tracking. The report quantifies it.
+
+## Page 4, 5, 9 and 10: the charts
+
+The last pages turn the same numbers into charts: shots by position, shot selection by value (the donut chart), shots by play type, and shooting efficiency by play type.
+
+Nothing new is calculated here. The charts exist so you can see in a few seconds what the tables say, and so you can show the team without handing out a spreadsheet. A good example is the donut: the Lakers' threes are the bigger slice, the Bulls' twos are. One look and the two styles of play are clear.
+
+## So, what would a coach do with this?
+
+Here is how I would turn this sample into a training week. This is an example of the type of recommendation, not part of the PDF:
+
+**Bulls**
+
+1. **Ball security.** 8 turnovers in Q1. Drill passing under pressure and set a rule for the first 5 minutes of a game.
+2. **A half-court set.** 2 of 14 outside of transition. Give the team one or two simple actions so the half-court is not just isolation.
+3. **A second scorer.** Half of the points came from one player. Find a second option and a spot-up shooter who can punish the sagging defence.
+
+**Lakers**
+
+1. **Keep the Q2 shot selection.** The center-zone shots stopped, and the team scored on 4 of 5. Make this the standard from the first minute.
+2. **Keep cutting.** Five from five off the ball. Run more actions that create cuts.
+3. **Work on catch-and-shoot.** 2 of 9 on spot-ups is the cheapest thing to improve.
+
+## What is not in the sample
+
+The **Notes** box at the end of each team's section is empty in the sample. In your report, this is where my written points go: the key moments, the habits that repeat, and the short list of what to train next.
+
+The numbers also come from a half of a game. A full game gives you a fuller story, and four games in a row give you something more: a **trend**. That is why the four-match package exists. One game shows a snapshot, four show a direction.
+
+## Want this for your team?
+
+The report is the same one you saw here. You send the game video, a roster and a question or two. I do the video and the data.
+
+- [Download the sample PDF](/dane-website/report/sample-match-report.pdf)
+- [See the packages and prices](/dane-website/#packages)
+- [Send me your game](/dane-website/#contact)
